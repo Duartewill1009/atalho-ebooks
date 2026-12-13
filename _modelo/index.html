@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!--
+  MODELO DE PÁGINA DE VENDAS · ATALHO
+  Como usar (um e-book novo = uma pasta nova):
+    1. Copie a pasta _modelo inteira e dê o nome do e-book (ex.: receitas-air-fryer).
+    2. Troque todos os {{CAMPOS}} abaixo. Procure por "{{" até não sobrar nenhum.
+    3. Coloque a capa como capa.jpg nesta pasta (1200x1600, até 300 KB).
+    4. Cole o link do checkout da Cakto em {{CHECKOUT_URL}} (aparece em vários botões).
+    5. Se já tiver o pixel da Meta, troque {{META_PIXEL_ID}} e tire o comentário do bloco do pixel.
+    6. Nunca coloque o PDF do e-book aqui: quem entrega o arquivo é a Cakto.
+
+  Campos:
+    {{TITULO}}            nome do e-book
+    {{PROMESSA}}          frase principal: número + resultado (ex.: "50 pedidos prontos para a IA trabalhar por você")
+    {{SUBTITULO}}         para quem é e o que muda, em 1 ou 2 frases
+    {{DESCRICAO_SEO}}     resumo de até 155 caracteres para o Google e o WhatsApp
+    {{PRECO}}             ex.: 19,90
+    {{PRECO_PONTO}}       o mesmo preço com ponto, para o pixel (ex.: 19.90)
+    {{PRECO_DE}}          preço "de" riscado (apague a linha se não usar)
+    {{PAGINAS}}           número de páginas
+    {{CHECKOUT_URL}}      link do checkout
+    {{META_PIXEL_ID}}     número do pixel da Meta
+    {{DOR_1..3}}          problemas que o leitor tem hoje
+    {{ITEM_1..6}}         o que tem dentro (título curto + 1 linha)
+    {{PARA_QUEM_1..4}}    perfis de quem deve comprar
+    {{BONUS_1..3}}        bônus (apague o bloco se não tiver)
+    {{GARANTIA_DIAS}}     ex.: 7
+    {{FAQ_P1..3}} / {{FAQ_R1..3}}  perguntas e respostas
+    {{AVISO_HONESTO}}     o que o e-book NÃO promete (ex.: "as ferramentas citadas são pagas à parte")
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>{{TITULO}} · Atalho</title>
+  <meta name="description" content="{{DESCRICAO_SEO}}">
+  <meta property="og:title" content="{{TITULO}}">
+  <meta property="og:description" content="{{DESCRICAO_SEO}}">
+  <meta property="og:image" content="capa.jpg">
+  <meta property="og:type" content="product">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- PIXEL DA META: troque {{META_PIXEL_ID}} e apague as linhas "INÍCIO/FIM DO COMENTÁRIO"
+  INÍCIO DO COMENTÁRIO
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{META_PIXEL_ID}}');
+    fbq('track', 'PageView');
+    document.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-checkout]')) fbq('track', 'InitiateCheckout', {value: {{PRECO_PONTO}}, currency: 'BRL'});
+    });
+  </script>
+  FIM DO COMENTÁRIO -->
+
+  <style>
+    :root{
+      --paper:#ffffff; --cream:#faf4ea; --ink:#12181f; --ink-2:#39434e; --muted:#68727e;
+      --orange:#e8641b; --orange-dark:#bc4a0c; --orange-soft:#fdeee2;
+      --dark:#0b1a21; --dark-2:#10242e; --line:#e7e3dc; --green:#1d7a3f; --radius:18px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+    h1,h2,h3{font-family:"Sora",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+    p,ul,ol{margin:0}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    section{padding:64px 0}
+    .eyebrow{font:700 13px/1 "Sora",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+    h2{font-size:clamp(26px,4vw,38px);margin:10px 0 20px}
+
+    /* botão */
+    .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;text-decoration:none;font:700 18px/1.2 "Sora",sans-serif;padding:18px 28px;border-radius:12px;box-shadow:0 4px 0 var(--orange-dark)}
+    .btn:hover{background:#f0732c}
+    .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-dark)}
+    .btn:focus-visible{outline:3px solid #ffb98f;outline-offset:3px}
+    .nota{font-size:14px;color:var(--muted);margin-top:10px}
+
+    /* topo */
+    .hero{background:var(--dark);color:#eef2f4;padding:56px 0 64px}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+    .hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;margin:14px 0 18px}
+    .hero .sub{font-size:clamp(17px,2vw,20px);color:#c4ced5;margin-bottom:28px;max-width:34em}
+    .hero .nota{color:#9fb0ba}
+    .capa{justify-self:center;width:min(340px,100%);border-radius:6px 12px 12px 6px;box-shadow:-3px 0 0 #050c10,24px 30px 60px rgba(0,0,0,.5)}
+    .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .selos span{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:14px}
+
+    /* dores */
+    .dores{background:var(--cream)}
+    .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .cartao{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .cartao h3{font-size:18px;margin-bottom:6px}
+
+    /* dentro */
+    .itens{counter-reset:item;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding:0;list-style:none}
+    .itens li{counter-increment:item;border-left:4px solid var(--orange);background:var(--orange-soft);border-radius:0 14px 14px 0;padding:16px 18px}
+    .itens li::before{content:counter(item,decimal-leading-zero);font:700 14px "Sora",sans-serif;color:var(--orange-dark);display:block}
+    .itens b{display:block;font-family:"Sora",sans-serif}
+
+    /* para quem */
+    .quem{background:var(--dark-2);color:#eef2f4}
+    .quem ul{list-style:none;padding:0;display:grid;gap:10px}
+    .quem li{padding-left:30px;position:relative}
+    .quem li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
+    .aviso{margin-top:22px;font-size:15px;color:#9fb0ba}
+
+    /* oferta */
+    .oferta .caixa{max-width:620px;margin:0 auto;text-align:center;border:2px solid var(--orange);border-radius:24px;padding:36px 26px}
+    .oferta ul{list-style:none;padding:0;text-align:left;display:grid;gap:8px;margin:20px 0 26px}
+    .oferta li::before{content:"+ ";color:var(--orange);font-weight:700}
+    .de{color:var(--muted);text-decoration:line-through}
+    .preco{font:800 clamp(40px,7vw,56px)/1 "Sora",sans-serif;margin:8px 0 4px}
+    .garantia{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:22px;color:var(--green);font-weight:600}
+
+    /* perguntas */
+    details{border-bottom:1px solid var(--line);padding:16px 0}
+    summary{cursor:pointer;font:600 18px "Sora",sans-serif;list-style:none}
+    summary::after{content:"+";float:right;color:var(--orange)}
+    details[open] summary::after{content:"–"}
+    details p{margin-top:10px;color:var(--ink-2)}
+
+    footer{background:var(--dark);color:#9fb0ba;font-size:14px;padding:32px 0;text-align:center}
+    footer a{color:#eef2f4}
+
+    /* barra fixa no celular */
+    .barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}
+    .barra .btn{padding:14px 20px;font-size:16px}
+    .barra b{font-family:"Sora",sans-serif}
+    @media (min-width:860px){.barra{display:none}body{padding-bottom:0}}
+    @media (max-width:859px){.hero .wrap{grid-template-columns:1fr}.capa{order:-1;width:min(240px,70%)}}
+  </style>
+</head>
+<body>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">E-book · {{PAGINAS}} páginas · PDF</span>
+      <h1>{{PROMESSA}}</h1>
+      <p class="sub">{{SUBTITULO}}</p>
+      <a class="btn" href="{{CHECKOUT_URL}}" data-checkout>Quero o meu por R$ {{PRECO}} <span aria-hidden="true">→</span></a>
+      <p class="nota">Pagamento por Pix ou cartão. Você recebe o acesso no e-mail logo após a compra.</p>
+      <div class="selos"><span>Acesso imediato</span><span>Garantia de {{GARANTIA_DIAS}} dias</span><span>Leitura no celular</span></div>
+    </div>
+    <img class="capa" src="capa.jpg" alt="Capa do e-book {{TITULO}}" width="340" height="453">
+  </div>
+</header>
+
+<section class="dores">
+  <div class="wrap">
+    <span class="eyebrow">Se você se reconhece</span>
+    <h2>Isso acontece com você?</h2>
+    <div class="grade">
+      <div class="cartao"><h3>{{DOR_1_TITULO}}</h3><p>{{DOR_1}}</p></div>
+      <div class="cartao"><h3>{{DOR_2_TITULO}}</h3><p>{{DOR_2}}</p></div>
+      <div class="cartao"><h3>{{DOR_3_TITULO}}</h3><p>{{DOR_3}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">O que tem dentro</span>
+    <h2>{{TITULO}}</h2>
+    <ol class="itens">
+      <li><b>{{ITEM_1_TITULO}}</b>{{ITEM_1}}</li>
+      <li><b>{{ITEM_2_TITULO}}</b>{{ITEM_2}}</li>
+      <li><b>{{ITEM_3_TITULO}}</b>{{ITEM_3}}</li>
+      <li><b>{{ITEM_4_TITULO}}</b>{{ITEM_4}}</li>
+      <li><b>{{ITEM_5_TITULO}}</b>{{ITEM_5}}</li>
+      <li><b>{{ITEM_6_TITULO}}</b>{{ITEM_6}}</li>
+    </ol>
+  </div>
+</section>
+
+<section class="quem">
+  <div class="wrap">
+    <span class="eyebrow">Para quem é</span>
+    <h2>Feito para quem quer resultado sem complicação</h2>
+    <ul>
+      <li>{{PARA_QUEM_1}}</li>
+      <li>{{PARA_QUEM_2}}</li>
+      <li>{{PARA_QUEM_3}}</li>
+      <li>{{PARA_QUEM_4}}</li>
+    </ul>
+    <p class="aviso">{{AVISO_HONESTO}}</p>
+  </div>
+</section>
+
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div class="caixa">
+      <span class="eyebrow">Oferta</span>
+      <h2>Leve hoje</h2>
+      <ul>
+        <li>{{TITULO}} ({{PAGINAS}} páginas)</li>
+        <li>Bônus: {{BONUS_1}}</li>
+        <li>Bônus: {{BONUS_2}}</li>
+        <li>Bônus: {{BONUS_3}}</li>
+      </ul>
+      <div class="de">De R$ {{PRECO_DE}}</div>
+      <div class="preco">R$ {{PRECO}}</div>
+      <p class="nota">pagamento único, sem mensalidade</p>
+      <p style="margin-top:22px"><a class="btn" href="{{CHECKOUT_URL}}" data-checkout>Quero meu e-book <span aria-hidden="true">→</span></a></p>
+      <div class="garantia">Garantia de {{GARANTIA_DIAS}} dias: se não gostar, devolvemos seu dinheiro.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px">
+    <span class="eyebrow">Dúvidas</span>
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como eu recebo o e-book?</summary><p>Logo depois do pagamento aprovado, você recebe no e-mail o acesso para baixar o PDF. No Pix, costuma levar poucos minutos.</p></details>
+    <details><summary>{{FAQ_P1}}</summary><p>{{FAQ_R1}}</p></details>
+    <details><summary>{{FAQ_P2}}</summary><p>{{FAQ_R2}}</p></details>
+    <details><summary>{{FAQ_P3}}</summary><p>{{FAQ_R3}}</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem {{GARANTIA_DIAS}} dias de garantia. Peça o reembolso pela própria plataforma de pagamento e recebe o valor de volta.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Atalho</b> · guias práticos para aprender o que importa · <a href="https://www.instagram.com/atalho.ebooks/">@atalho.ebooks</a></p>
+    <p style="margin-top:8px"><a href="privacidade.html">Política de privacidade</a></p>
+  </div>
+</footer>
+
+<div class="barra" aria-label="Comprar">
+  <div><b>R$ {{PRECO}}</b><br><span class="nota" style="margin:0">acesso imediato</span></div>
+  <a class="btn" href="{{CHECKOUT_URL}}" data-checkout>Quero o meu</a>
+</div>
+
+</body>
+</html>
