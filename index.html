@@ -2,29 +2,344 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atalho · guias práticos</title>
-<meta name="description" content="Atalho: e-books práticos para aprender o que importa, do jeito mais curto.">
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atalho, guias práticos em e-book</title>
+<meta name="description" content="Atalho: e-books práticos para aprender o que importa pelo caminho mais curto. Conheça os guias.">
+<meta property="og:title" content="Atalho, guias práticos em e-book">
+<meta property="og:description" content="E-books práticos para aprender o que importa pelo caminho mais curto.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1a21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1a21'/%3E%3Cpath d='M16 8 L25 23 M16 8 L7 23 M9.5 23 L22.5 23' stroke='%23e8641b' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='7.5' r='2.8' fill='%23fff'/%3E%3Ccircle cx='7' cy='23.5' r='2.8' fill='%23fff'/%3E%3Ccircle cx='25' cy='23.5' r='2.8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#0b1a21;color:#eef2f4;font:17px/1.6 system-ui,sans-serif}
-  main{max-width:760px;margin:0 auto;padding:56px 20px}
-  h1{font-size:40px;margin:0 0 8px}
-  p.sub{color:#9fb0ba;margin:0 0 32px}
-  a.card{display:block;background:#10242e;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 22px;margin-bottom:14px;text-decoration:none;color:inherit}
-  a.card:hover{border-color:#e8641b}
-  a.card b{display:block;font-size:20px}
-  footer{margin-top:40px;color:#9fb0ba;font-size:14px}
-  footer a{color:#eef2f4}
+  :root{
+    --dark:#0b1a21;
+    --dark-2:#10242e;
+    --orange:#e8641b;
+    --orange-dark:#bc4a0c;
+    --orange-light:#ffb287;
+    --cream:#faf4ea;
+    --ink:#12181f;
+    --ink-2:#39434e;
+    --muted:#68727e;
+    --line:#e7e0d4;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font:17px/1.6 "Archivo",system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--orange); outline-offset:3px; border-radius:6px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  .skip{position:absolute; left:-999px; top:8px; background:#fff; color:var(--ink); padding:8px 14px; border-radius:8px; z-index:10}
+  .skip:focus{left:8px}
+
+  /* ---------- topo: mapa com o atalho desenhado ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:#fff;
+    background:radial-gradient(120% 90% at 85% 10%, #163644 0%, var(--dark) 55%, #071116 100%);
+    padding-bottom:120px;
+  }
+  .map{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+  .map .contour{fill:none; stroke:rgba(255,255,255,.07); stroke-width:1.2}
+  .map .road{fill:none; stroke:rgba(255,255,255,.18); stroke-width:2; stroke-dasharray:2 9; stroke-linecap:round}
+  .map .route{fill:none; stroke:var(--orange); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 2.2s .35s cubic-bezier(.65,0,.35,1) forwards}
+  .map .node{fill:#fff}
+  .map .node-end{fill:var(--orange); opacity:0; animation:pop .4s 2.4s ease-out forwards; transform-box:fill-box; transform-origin:center}
+  .map .label{font:600 15px "Archivo",sans-serif; fill:rgba(255,255,255,.55)}
+  .map .label-end{fill:var(--orange-light); opacity:0; animation:fadein .5s 2.6s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0; transform:scale(.2)} to{opacity:1; transform:scale(1)}}
+  @keyframes fadein{to{opacity:1}}
+
+  nav{position:relative; display:flex; align-items:center; justify-content:space-between; padding:22px 0}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:"Sora",sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:-.02em}
+  .nav-links{display:flex; gap:22px; font-weight:600; font-size:.95rem}
+  .nav-links a{text-decoration:none; color:rgba(255,255,255,.78)}
+  .nav-links a:hover{color:#fff}
+
+  .hero-copy{position:relative; max-width:640px; padding-top:72px}
+  .hero h1{
+    font-family:"Sora",sans-serif; font-weight:800; letter-spacing:-.035em;
+    font-size:clamp(2.5rem, 6vw, 4.4rem); line-height:1.02; margin:0;
+  }
+  .hero p.lead{font-size:1.2rem; color:rgba(255,255,255,.78); max-width:30em; margin:24px 0 34px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700;
+    background:var(--orange); color:#fff; padding:15px 26px; border-radius:999px;
+    box-shadow:0 10px 30px -10px rgba(232,100,27,.7); transition:background .2s, transform .2s;
+  }
+  .btn:hover{background:var(--orange-dark); transform:translateY(-2px)}
+  .btn svg{transition:transform .2s}
+  .btn:hover svg{transform:translateY(2px)}
+  .hero-note{margin-top:22px; font-size:.92rem; color:rgba(255,255,255,.6)}
+
+  /* ---------- estante ---------- */
+  .shelf{position:relative; margin-top:-72px; padding-bottom:96px}
+  .shelf-head{display:flex; align-items:end; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    background:var(--cream); border-radius:28px 28px 0 0; padding:40px 32px 8px; position:relative}
+  .shelf-head h2{font-family:"Sora",sans-serif; font-size:clamp(1.8rem,3.4vw,2.4rem); letter-spacing:-.025em; margin:0}
+  .shelf-head p{margin:6px 0 0; color:var(--ink-2)}
+  .count{font-weight:600; color:var(--muted); font-size:.95rem}
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:28px;
+    background:var(--cream); padding:28px 32px 0; border-radius:0 0 28px 28px;
+  }
+  .card{
+    position:relative; display:flex; flex-direction:column; border-radius:22px; text-decoration:none; color:var(--ink);
+    background:#fff; border:1px solid var(--line); padding:22px 22px 24px;
+    transition:border-color .25s, box-shadow .35s;
+  }
+  a.card:hover, a.card:focus-visible{border-color:#f3c8a8; box-shadow:0 30px 60px -30px rgba(11,26,33,.35)}
+
+  /* capa em CSS, a mesma da página do e-book */
+  .stage{display:grid; place-items:center; padding:26px 0 30px; background:linear-gradient(180deg,#f6efe3,#efe5d5);
+    border-radius:16px; margin-bottom:22px; overflow:hidden; position:relative; perspective:900px}
+  .stage::after{content:""; position:absolute; left:22%; right:22%; bottom:18px; height:14px; border-radius:50%;
+    background:rgba(11,26,33,.22); filter:blur(8px); transition:transform .35s, opacity .35s}
+  .book{
+    --rx:0deg; --ry:0deg; position:relative; z-index:1;
+    width:min(190px, 60%); aspect-ratio:3/4.1; border-radius:4px 12px 12px 4px; color:#fff;
+    background:linear-gradient(155deg,#132a35 0%,var(--dark) 58%,#08131a 100%);
+    padding:18px 16px 16px 20px; display:flex; flex-direction:column;
+    box-shadow:14px 20px 30px -14px rgba(11,26,33,.55);
+    transform:rotateX(var(--rx)) rotateY(var(--ry)) rotate(-2deg);
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; will-change:transform;
+  }
+  .book::before{content:""; position:absolute; inset:0 auto 0 0; width:9px; border-radius:4px 0 0 4px;
+    background:linear-gradient(90deg,var(--orange) 0 6px,rgba(255,255,255,.14) 6px 7px,transparent 7px)}
+  .book::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(circle at var(--gx,30%) var(--gy,20%), rgba(255,255,255,.22), transparent 55%);
+    opacity:0; transition:opacity .3s}
+  .b-brand{display:flex; align-items:center; gap:6px; font-size:.66rem; font-weight:700; color:var(--orange-light)}
+  .book h3{font-family:"Sora",sans-serif; font-weight:800; font-size:1.15rem; line-height:1.15; letter-spacing:-.02em; margin:auto 0 0}
+  .book h3 span{color:var(--orange)}
+  .b-foot{margin-top:12px; padding-top:9px; border-top:1px solid rgba(255,255,255,.16); font-size:.62rem; line-height:1.35; color:rgba(255,255,255,.8)}
+
+  a.card:hover .book, a.card:focus-visible .book{transform:translateY(-10px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(0deg);
+    box-shadow:22px 34px 44px -18px rgba(11,26,33,.6)}
+  a.card:hover .book::after{opacity:1}
+  a.card:hover .stage::after, a.card:focus-visible .stage::after{transform:scaleX(.82); opacity:.7}
+
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+  .tag{font-size:.8rem; font-weight:600; padding:4px 11px; border-radius:999px; background:#fdeee2; color:var(--orange-dark)}
+  .tag.ok{background:#e5f3ea; color:#1d7a3f}
+  .card h4{font-family:"Sora",sans-serif; font-size:1.3rem; letter-spacing:-.02em; line-height:1.25; margin:0 0 8px}
+  .card p{margin:0; color:var(--ink-2); font-size:.98rem}
+  .card ul{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:6px; font-size:.93rem; color:var(--ink-2)}
+  .card li{display:flex; gap:9px; align-items:flex-start}
+  .card li svg{flex:none; margin-top:5px}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:22px}
+  .price{font-family:"Sora",sans-serif; font-weight:800; font-size:1.45rem; letter-spacing:-.02em; line-height:1.1}
+  .price small{display:block; font-family:"Archivo",sans-serif; font-weight:500; font-size:.78rem; color:var(--muted); letter-spacing:0; margin-top:3px}
+  .go{display:inline-flex; align-items:center; gap:8px; font-weight:700; color:#fff; background:var(--dark); padding:11px 18px; border-radius:999px; transition:background .2s; white-space:nowrap}
+  .go svg{transition:transform .25s}
+  a.card:hover .go, a.card:focus-visible .go{background:var(--orange)}
+  a.card:hover .go svg{transform:translateX(4px)}
+
+  /* espaço do próximo guia */
+  .card.next{background:transparent; border:2px dashed #d9ccb8; justify-content:center; text-align:center; align-items:center; padding:36px 28px}
+  .card.next .ghost{width:120px; aspect-ratio:3/4.1; border-radius:4px 10px 10px 4px; border:2px dashed #cdbda5; display:grid; place-items:center; margin-bottom:22px; color:#b9a487}
+  .card.next p{max-width:24em}
+  .follow{margin-top:18px; display:inline-flex; gap:8px; align-items:center; font-weight:700; text-decoration:none; color:var(--orange-dark); border-bottom:2px solid currentColor; padding-bottom:2px}
+  .follow:hover{color:var(--orange)}
+
+  /* ---------- como funciona ---------- */
+  .how{background:#fff; border-top:1px solid var(--line); padding:84px 0}
+  .how h2{font-family:"Sora",sans-serif; font-size:clamp(1.7rem,3vw,2.2rem); letter-spacing:-.025em; margin:0 0 36px; max-width:20em}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:34px; counter-reset:s; margin:0; padding:0; list-style:none}
+  .steps li{position:relative; padding-top:58px}
+  .steps li::before{counter-increment:s; content:counter(s); position:absolute; top:0; left:0;
+    width:42px; height:42px; border-radius:50%; display:grid; place-items:center;
+    font-family:"Sora",sans-serif; font-weight:800; color:#fff; background:var(--dark)}
+  .steps li:not(:last-child)::after{content:""; position:absolute; top:21px; left:54px; right:-22px; border-top:2px dashed #e3d6c3}
+  .steps h3{font-family:"Sora",sans-serif; font-size:1.1rem; margin:0 0 6px}
+  .steps p{margin:0; color:var(--ink-2)}
+
+  footer{background:var(--dark); color:rgba(255,255,255,.7); padding:44px 0; font-size:.95rem}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap}
+  footer a{color:#fff; text-decoration:none}
+  footer a:hover{color:var(--orange-light)}
+  .foot-links{display:flex; gap:22px; flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .nav-links a.hide-sm{display:none}
+    .hero-copy{padding-top:40px}
+    .hero{padding-bottom:110px}
+    .map .label{display:none}
+    .shelf-head,.grid{padding-left:18px; padding-right:18px}
+    .wrap{padding:0 16px}
+    .steps{grid-template-columns:1fr; gap:26px}
+    .steps li::after{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .map .route{animation:none; stroke-dashoffset:0}
+    .map .node-end,.map .label-end{animation:none; opacity:1}
+    .book,.btn,.btn svg,.go svg,.stage::after{transition:none}
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#guias">Pular para os guias</a>
+
+<header class="hero">
+  <svg class="map" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="contour">
+      <path d="M-40 600 C 180 520, 320 640, 520 560 S 900 420, 1120 500 S 1400 600, 1500 540"/>
+      <path d="M-40 650 C 200 580, 340 690, 560 610 S 920 480, 1140 560 S 1420 650, 1500 600"/>
+      <path d="M-40 540 C 160 460, 300 580, 500 500 S 880 360, 1100 440 S 1380 540, 1500 480"/>
+      <path d="M760 140 C 860 80, 1010 100, 1060 170 S 1020 320, 900 320 S 700 240, 760 140Z"/>
+      <path d="M800 160 C 870 120, 980 135, 1015 185 S 985 290, 895 290 S 750 230, 800 160Z"/>
+      <path d="M845 180 C 890 158, 950 168, 970 198 S 950 260, 893 258 S 815 222, 845 180Z"/>
+      <path d="M1180 60 C 1260 20, 1380 40, 1420 110 S 1360 240, 1260 230 S 1120 120, 1180 60Z"/>
+      <path d="M1220 85 C 1280 60, 1360 75, 1385 120 S 1340 205, 1265 200 S 1175 130, 1220 85Z"/>
+      <path d="M-40 380 C 120 330, 260 420, 420 360 S 640 260, 760 300"/>
+    </g>
+    <path class="road" d="M1240 640 C 1180 520, 1300 430, 1180 360 S 980 330, 940 240 S 1060 120, 1300 110"/>
+    <path class="route" d="M1240 640 C 1210 520, 1160 420, 1200 300 S 1280 150, 1300 110"/>
+    <circle class="node" cx="1240" cy="640" r="9"/>
+    <circle class="node-end" cx="1300" cy="110" r="11"/>
+    <text class="label" x="1262" y="660">você</text>
+    <text class="label label-end" x="1322" y="116">aprendeu</text>
+  </svg>
+
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="logo" href="./" aria-label="Atalho, página inicial">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="16" cy="5" r="3.4" fill="#fff"/><circle cx="5" cy="25" r="3.4" fill="#fff"/><circle cx="27" cy="25" r="3.4" fill="#fff"/>
+        </svg>
+        Atalho
+      </a>
+      <div class="nav-links">
+        <a href="#guias">Guias</a>
+        <a class="hide-sm" href="#como">Como funciona</a>
+        <a href="https://www.instagram.com/atalho.ebooks/" rel="noopener">Instagram</a>
+      </div>
+    </nav>
+
+    <div class="hero-copy">
+      <h1>O caminho mais curto para aprender o que importa.</h1>
+      <p class="lead">Guias práticos em e-book, escritos para quem está começando. Você lê, aplica no mesmo dia e pula a parte de errar sozinho.</p>
+      <a class="btn" href="#guias">Ver os guias
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="hero-note">Acesso imediato, pagamento no Pix ou no cartão e 7 dias de garantia.</p>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>Atalho</h1>
-  <p class="sub">Guias práticos para aprender o que importa, do jeito mais curto.</p>
-  <!-- Um bloco por e-book. Copie e troque a pasta e o texto. -->
-  <a class="card" href="agentes-ia/"><b>Agentes de IA no Dia a Dia</b>Do zero ao avançado com agentes de IA que trabalham por você, sem programar.</a>
-  <footer><a href="https://www.instagram.com/atalho.ebooks/">@atalho.ebooks</a></footer>
+  <section class="shelf" id="guias" aria-labelledby="guias-t">
+    <div class="wrap">
+      <div class="shelf-head">
+        <div>
+          <h2 id="guias-t">Os guias</h2>
+          <p>Escolha um assunto e comece hoje.</p>
+        </div>
+        <span class="count">1 publicado, o próximo em produção</span>
+      </div>
+
+      <div class="grid">
+        <!--
+          Para lançar um novo e-book: copie o bloco <a class="card"> abaixo,
+          troque a pasta no href, a capa, as etiquetas, os itens e o preço,
+          e atualize a contagem "1 publicado" lá em cima.
+        -->
+        <a class="card" href="agentes-ia/" data-tilt>
+          <div class="stage">
+            <div class="book" role="img" aria-label="Capa do e-book Agentes de IA no Dia a Dia">
+              <div class="b-brand">
+                <svg width="13" height="13" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="5" r="3.4" fill="#fff"/><circle cx="5" cy="25" r="3.4" fill="#fff"/><circle cx="27" cy="25" r="3.4" fill="#fff"/></svg>
+                Atalho
+              </div>
+              <h3>Agentes de IA <span>no Dia a Dia</span></h3>
+              <div class="b-foot">Do iniciante ao avançado, sem programar</div>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">Inteligência artificial</span><span class="tag ok">Disponível</span></div>
+          <h4>Agentes de IA no Dia a Dia</h4>
+          <p>Coloque agentes de IA para organizar arquivos, montar planilhas e resumir documentos por você, sem saber programar.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>56 páginas em PDF</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>50 pedidos prontos para copiar e colar</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Plano de 30 dias, de 20 a 30 minutos por dia</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">R$ 19,90<small>pagamento único</small></span>
+            <span class="go">Ver o guia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </a>
+
+        <div class="card next">
+          <div class="ghost" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <h4>O próximo guia está a caminho</h4>
+          <p>Os novos assuntos aparecem primeiro no Instagram, junto com dicas grátis tiradas dos guias.</p>
+          <a class="follow" href="https://www.instagram.com/atalho.ebooks/" rel="noopener">Seguir @atalho.ebooks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="como" aria-labelledby="como-t">
+    <div class="wrap">
+      <h2 id="como-t">Do clique à leitura em poucos minutos</h2>
+      <ol class="steps">
+        <li><h3>Escolha o guia</h3><p>Abra a página do e-book e veja tudo o que tem dentro antes de comprar.</p></li>
+        <li><h3>Pague no Pix ou no cartão</h3><p>O pagamento é único e passa por um checkout seguro.</p></li>
+        <li><h3>Receba o acesso</h3><p>Com o pagamento aprovado, o acesso chega por e-mail. No Pix costuma ser na hora, e a garantia é de 7 dias.</p></li>
+      </ol>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="./">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="5" r="3.4" fill="#fff"/><circle cx="5" cy="25" r="3.4" fill="#fff"/><circle cx="27" cy="25" r="3.4" fill="#fff"/></svg>
+      Atalho
+    </a>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/atalho.ebooks/" rel="noopener">Instagram</a>
+      <a href="agentes-ia/privacidade.html">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Inclina a capa na direção do mouse (só com mouse e sem redução de movimento).
+  (function(){
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!fine || calm) return;
+    document.querySelectorAll('[data-tilt]').forEach(function(card){
+      var book = card.querySelector('.book');
+      if(!book) return;
+      card.addEventListener('mousemove', function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        book.style.setProperty('--ry', (x * 18).toFixed(2) + 'deg');
+        book.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg');
+        book.style.setProperty('--gx', ((x + .5) * 100).toFixed(0) + '%');
+        book.style.setProperty('--gy', ((y + .5) * 100).toFixed(0) + '%');
+      });
+      card.addEventListener('mouseleave', function(){
+        book.style.setProperty('--ry','0deg');
+        book.style.setProperty('--rx','0deg');
+      });
+    });
+  })();
+</script>
 </body>
 </html>
