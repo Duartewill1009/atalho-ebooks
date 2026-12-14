@@ -1,0 +1,923 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Agentes de IA no Dia a Dia — o guia para quem não é de tecnologia: do zero ao avançado com agentes de IA que trabalham por você. E-book em PDF, 56 páginas, R$ 19,90.">
+    <link rel="icon" href="data:,">
+    <title>Agentes de IA no Dia a Dia — Atalho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --paper:#ffffff;
+        --ink:#12181f;
+        --ink-2:#39434e;
+        --muted:#68727e;
+        --orange:#e8641b;
+        --orange-dark:#bc4a0c;
+        --orange-soft:#fdeee2;
+        --dark:#0b1a21;
+        --dark-2:#10242e;
+        --dark-line:rgba(255,255,255,.12);
+        --line:#e7e3dc;
+        --cream:#faf4ea;
+        --teal:#0e4a4a;
+        --green:#1d7a3f;
+        --radius:18px;
+        --bottom-padding:0px;
+      }
+      html{ box-sizing:border-box; scroll-behavior:smooth; }
+      *, *::before, *::after{ box-sizing:inherit; }
+      body{
+        margin:0;
+        background:var(--paper);
+        color:var(--ink);
+        font-family:"Archivo", system-ui, sans-serif;
+        font-size:17px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+        padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1,h2,h3,h4,p,ul,ol,figure{ margin:0; }
+      ul,ol{ padding:0; list-style:none; }
+      img,svg{ display:block; }
+      a{ color:inherit; }
+      button, summary{ min-height:2.75rem; }
+      :focus-visible{ outline:3px solid var(--orange); outline-offset:3px; border-radius:6px; }
+
+      .wrap{ width:min(1120px, 100% - 40px); margin-inline:auto; }
+      @media (max-width:560px){ .wrap{ width:calc(100% - 32px); } }
+
+      /* ---------- scroll progress ---------- */
+      .progress{
+        position:fixed; inset:0 auto auto 0; height:3px; width:100%;
+        transform-origin:0 50%; transform:scaleX(0);
+        background:var(--orange); z-index:60;
+      }
+
+      /* ---------- top bar ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:50;
+        background:rgba(255,255,255,.9);
+        backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar-in{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; }
+      .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+      .brand-name{ font-family:"Sora",sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:-.02em; }
+      .brand-name em{ font-style:normal; color:var(--orange); }
+      .brand-sub{ font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+      .topbar-cta{
+        display:inline-flex; align-items:center; gap:8px;
+        background:var(--ink); color:#fff; text-decoration:none;
+        font-weight:700; font-size:.95rem; padding:10px 20px; border-radius:999px;
+        min-height:44px; transition:background .2s ease, transform .2s ease;
+      }
+      .topbar-cta:hover{ background:var(--orange-dark); }
+      @media (max-width:560px){ .brand-sub{ display:none; } .topbar-cta{ padding:10px 16px; font-size:.88rem; } }
+
+      /* ---------- buttons ---------- */
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:10px;
+        background:var(--ink); color:#fff; text-decoration:none;
+        font-family:"Sora",sans-serif; font-weight:700; font-size:1.05rem;
+        padding:16px 30px; border-radius:999px; min-height:56px;
+        box-shadow:0 12px 28px -12px rgba(18,24,31,.45);
+        transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+      }
+      .btn:hover{ background:var(--orange-dark); transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(188,74,12,.55); }
+      .btn .arr{ transition:transform .2s ease; }
+      .btn:hover .arr{ transform:translateX(3px); }
+      .btn-light{ background:#fff; color:var(--ink); box-shadow:0 12px 28px -12px rgba(0,0,0,.5); }
+      .btn-light:hover{ background:var(--orange); color:#fff; }
+
+      /* ---------- reveal on scroll ---------- */
+      .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.22,.8,.3,1); transition-delay:calc(var(--d, 0) * 90ms); }
+      .reveal.in{ opacity:1; transform:none; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .reveal{ opacity:1; transform:none; transition:none; }
+        .btn, .btn .arr, .topbar-cta{ transition:none; }
+      }
+
+      /* ---------- hero ---------- */
+      .hero{ position:relative; overflow:hidden; padding:72px 0 84px; }
+      .hero::before{
+        content:""; position:absolute; inset:0;
+        background:
+          radial-gradient(560px 380px at 88% 8%, rgba(232,100,27,.13), transparent 65%),
+          radial-gradient(420px 300px at -6% 88%, rgba(232,100,27,.07), transparent 65%);
+        pointer-events:none;
+      }
+      .hero-grid{ position:relative; display:grid; grid-template-columns:1.08fr .92fr; gap:56px; align-items:center; }
+      @media (max-width:920px){ .hero-grid{ grid-template-columns:1fr; gap:48px; } .hero{ padding:48px 0 64px; } }
+      .selo{
+        display:inline-flex; align-items:center; gap:8px;
+        background:var(--orange); color:#fff;
+        font-weight:700; font-size:.85rem; letter-spacing:.02em;
+        padding:7px 14px; border-radius:999px;
+      }
+      .selo .dot{ width:7px; height:7px; border-radius:50%; background:#fff; }
+      .hero h1{
+        font-family:"Sora",sans-serif; font-weight:800; letter-spacing:-.025em;
+        font-size:clamp(2.35rem, 5.2vw, 3.7rem); line-height:1.08; margin-top:22px;
+      }
+      .hero h1 .hl{ color:var(--orange); }
+      .hero .sub{ margin-top:22px; font-size:1.14rem; color:var(--ink-2); max-width:34rem; }
+      .hero .cta-row{ margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+      .hero .micro{ margin-top:16px; font-size:.92rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 14px; }
+      .hero .micro span{ display:inline-flex; align-items:center; gap:6px; }
+      .hero .micro svg{ flex:none; }
+      .checkout-aviso{
+        margin-top:14px; display:inline-block;
+        border:1px dashed #d9a05a; background:#fff8ec; color:#7a4d12;
+        border-radius:10px; padding:9px 13px; font-size:.85rem; font-weight:600; line-height:1.45;
+      }
+
+      /* book mockup */
+      .book-zone{ position:relative; display:flex; flex-direction:column; align-items:center; gap:20px; }
+      .book-wrap{ position:relative; }
+      .chips-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:430px; }
+      .book{
+        position:relative; width:min(320px, 78vw); aspect-ratio: 3 / 4.1;
+        background:linear-gradient(155deg, #132a35 0%, var(--dark) 58%, #08131a 100%);
+        border-radius:6px 16px 16px 6px;
+        box-shadow:28px 42px 60px -22px rgba(11,26,33,.5), 6px 10px 22px rgba(11,26,33,.25);
+        color:#fff; padding:30px 28px; display:flex; flex-direction:column;
+        transform:rotate(2.5deg);
+      }
+      .book::before{ content:""; position:absolute; inset:0 auto 0 0; width:12px; border-radius:6px 0 0 6px;
+        background:linear-gradient(90deg, var(--orange) 0 8px, rgba(255,255,255,.14) 8px 9px, transparent 9px); }
+      .book .b-brand{ display:flex; align-items:center; gap:8px; font-size:.72rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#ffb287; }
+      .book h3{ font-family:"Sora",sans-serif; font-weight:800; font-size:1.85rem; line-height:1.16; letter-spacing:-.02em; margin-top:auto; }
+      .book h3 span{ color:var(--orange); }
+      .book .b-sub{ margin-top:12px; font-size:.9rem; color:rgba(255,255,255,.72); line-height:1.5; max-width:70%; }
+      .book .b-foot{ margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,.16);
+        display:flex; justify-content:space-between; font-size:.78rem; font-weight:600; color:rgba(255,255,255,.85); }
+      .book .b-foot b{ color:var(--orange); font-size:1rem; }
+      .chip{
+        display:flex; align-items:center; gap:9px;
+        background:#fff; border:1px solid var(--line); border-radius:14px;
+        padding:10px 14px; font-size:.85rem; font-weight:700; color:var(--ink);
+        box-shadow:0 16px 30px -14px rgba(18,24,31,.28);
+      }
+      .chip small{ display:block; font-weight:500; color:var(--muted); font-size:.74rem; }
+      .chip .ic{ width:34px; height:34px; flex:none; border-radius:10px; background:var(--orange-soft); display:grid; place-items:center; }
+      .chip-1{ transform:rotate(-2deg); }
+      .chip-2{ transform:rotate(1.6deg); }
+      .chip-3{ transform:rotate(-1.2deg); }
+      @media (max-width:420px){ .chip small{ display:none; } .chip{ font-size:.8rem; padding:8px 11px; } }
+
+      /* task ticker */
+      .ticker{ border-block:1px solid var(--line); background:#fff; overflow:hidden; padding:14px 0; }
+      .ticker-track{ display:flex; gap:0; width:max-content; animation:tick 36s linear infinite; }
+      .ticker:hover .ticker-track{ animation-play-state:paused; }
+      .ticker span{ display:inline-flex; align-items:center; gap:10px; padding:0 22px; font-weight:600; font-size:.95rem; color:var(--ink-2); white-space:nowrap; }
+      .ticker span i{ width:7px; height:7px; border-radius:50%; background:var(--orange); flex:none; }
+      @keyframes tick{ to{ transform:translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; flex-wrap:wrap; width:auto; } }
+
+      /* ---------- generic section ---------- */
+      section{ padding:88px 0; }
+      @media (max-width:560px){ section{ padding:60px 0; } }
+      .sec-head{ max-width:44rem; }
+      .sec-head.center{ margin-inline:auto; text-align:center; }
+      h2{ font-family:"Sora",sans-serif; font-weight:800; letter-spacing:-.022em; font-size:clamp(1.75rem, 3.6vw, 2.5rem); line-height:1.15; }
+      .sec-head p{ margin-top:14px; color:var(--ink-2); font-size:1.06rem; }
+      .sec-tag{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:.8rem; font-weight:600; color:var(--orange-dark); background:var(--orange-soft); padding:5px 12px; border-radius:999px; margin-bottom:16px; }
+
+      /* ---------- dores ---------- */
+      .dores-grid{ margin-top:44px; display:grid; grid-template-columns:repeat(2, 1fr); gap:18px; }
+      @media (max-width:760px){ .dores-grid{ grid-template-columns:1fr; } }
+      .dor{
+        border:1px solid var(--line); border-radius:var(--radius); padding:26px 26px 24px;
+        background:#fff; display:flex; gap:18px; align-items:flex-start;
+        transition:border-color .25s ease, transform .25s ease;
+      }
+      .dor:hover{ border-color:#d8cfc0; transform:translateY(-3px); }
+      .dor .n{ font-family:"Sora",sans-serif; font-weight:800; font-size:1.5rem; color:var(--orange); line-height:1; padding-top:2px; }
+      .dor h3{ font-family:"Sora",sans-serif; font-size:1.12rem; font-weight:700; letter-spacing:-.01em; }
+      .dor p{ margin-top:6px; color:var(--ink-2); font-size:.98rem; }
+
+      /* ---------- chat x agente ---------- */
+      .versus{ margin-top:44px; display:grid; grid-template-columns:1fr auto 1fr; gap:20px; align-items:stretch; }
+      @media (max-width:820px){ .versus{ grid-template-columns:1fr; } .vs-badge{ margin-inline:auto; } }
+      .vs-card{ border-radius:var(--radius); padding:30px; }
+      .vs-card.chat{ background:#f4f2ee; border:1px solid var(--line); }
+      .vs-card.agent{ background:var(--dark); color:#fff; box-shadow:0 30px 50px -26px rgba(11,26,33,.55); }
+      .vs-card h3{ font-family:"Sora",sans-serif; font-size:1.25rem; font-weight:700; display:flex; align-items:center; gap:10px; }
+      .vs-card ul{ margin-top:20px; display:grid; gap:16px; }
+      .vs-card li{ display:flex; gap:12px; font-size:1rem; line-height:1.55; }
+      .vs-card.chat li{ color:var(--ink-2); }
+      .vs-card.agent li{ color:rgba(255,255,255,.88); }
+      .vs-card li svg{ flex:none; margin-top:3px; }
+      .vs-badge{
+        align-self:center; width:52px; height:52px; border-radius:50%;
+        background:var(--orange); color:#fff; display:grid; place-items:center;
+        font-family:"Sora",sans-serif; font-weight:800; font-size:.95rem;
+        box-shadow:0 12px 24px -8px rgba(232,100,27,.6);
+      }
+      .terminal{
+        margin-top:22px; background:#0a141a; border:1px solid var(--dark-line); border-radius:14px;
+        font-family:"JetBrains Mono",monospace; font-size:.83rem; overflow:hidden;
+      }
+      .terminal .t-bar{ display:flex; gap:7px; padding:11px 14px; border-bottom:1px solid var(--dark-line); }
+      .terminal .t-bar i{ width:11px; height:11px; border-radius:50%; background:#2b3f49; }
+      .terminal .t-bar i:first-child{ background:var(--orange); }
+      .terminal .t-body{ padding:16px 18px 18px; color:#c9d6dc; min-height:118px; }
+      .terminal .prompt{ color:#ffb287; }
+      .terminal .ok{ color:#7fd492; }
+      .caret{ display:inline-block; width:8px; height:1em; background:#ffb287; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+      @keyframes blink{ 50%{ opacity:0; } }
+      @media (prefers-reduced-motion: reduce){ .caret{ animation:none; } }
+
+      /* ---------- trilha (dark) ---------- */
+      .trilha{ background:var(--dark); color:#fff; position:relative; overflow:hidden; }
+      .trilha::before{ content:""; position:absolute; inset:0;
+        background:radial-gradient(600px 340px at 90% 0%, rgba(232,100,27,.16), transparent 60%); pointer-events:none; }
+      .trilha .sec-head p{ color:rgba(255,255,255,.72); }
+      .trilha .sec-tag{ background:rgba(232,100,27,.18); color:#ffb287; }
+      .etapas{ position:relative; margin-top:52px; display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+      @media (max-width:900px){ .etapas{ grid-template-columns:1fr; } }
+      .etapa{ background:var(--dark-2); border:1px solid var(--dark-line); border-radius:var(--radius); padding:30px 28px; }
+      .etapa .e-num{ font-family:"Sora",sans-serif; font-weight:800; font-size:2.6rem; line-height:1; color:var(--orange); }
+      .etapa .e-nivel{ margin-top:12px; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#ffb287; }
+      .etapa ul{ margin-top:18px; display:grid; gap:12px; }
+      .etapa li{ display:flex; gap:10px; color:rgba(255,255,255,.88); font-size:.99rem; line-height:1.5; }
+      .etapa li::before{ content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--orange); margin-top:9px; }
+      .faca-agora{
+        position:relative; margin-top:22px; border:1px dashed rgba(255,178,135,.45); border-radius:var(--radius);
+        padding:20px 24px; display:flex; gap:16px; align-items:center; background:rgba(232,100,27,.07);
+      }
+      .faca-agora b{ font-family:"Sora",sans-serif; color:#ffb287; white-space:nowrap; }
+      .faca-agora p{ color:rgba(255,255,255,.85); font-size:.98rem; }
+      @media (max-width:560px){ .faca-agora{ flex-direction:column; align-items:flex-start; gap:6px; } }
+
+      /* ---------- sumário ---------- */
+      .caps{ margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:6px 44px; }
+      @media (max-width:760px){ .caps{ grid-template-columns:1fr; } }
+      .cap{ display:flex; align-items:baseline; gap:16px; padding:13px 6px; border-bottom:1px solid var(--line); border-radius:6px; transition:background .2s ease; }
+      .cap:hover{ background:#fbf9f5; }
+      .cap .c-num{ font-family:"JetBrains Mono",monospace; font-weight:600; font-size:.85rem; color:var(--orange-dark); min-width:2ch; }
+      .cap .c-name{ font-weight:600; font-size:1.01rem; }
+      .cap .c-etapa{ margin-left:auto; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+      .pages-preview{ margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+      @media (max-width:760px){ .pages-preview{ grid-template-columns:1fr; } }
+      .page-card{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#fff; }
+      .page-doc{ background:#fbf9f5; padding:26px 28px 22px; border-bottom:1px solid var(--line); min-height:190px; }
+      .page-doc .pd-cap{ font-family:"JetBrains Mono",monospace; font-size:.75rem; color:var(--orange-dark); font-weight:600; }
+      .page-doc h4{ font-family:"Sora",sans-serif; font-size:1.15rem; font-weight:700; margin-top:8px; letter-spacing:-.01em; }
+      .page-doc .lines{ margin-top:14px; display:grid; gap:8px; }
+      .page-doc .lines i{ height:8px; border-radius:4px; background:#e3ded4; }
+      .page-doc .lines i:nth-child(2){ width:88%; } .page-doc .lines i:nth-child(3){ width:94%; } .page-doc .lines i:nth-child(4){ width:62%; background:#f3cdb2; }
+      .page-card figcaption{ padding:16px 22px; font-weight:600; font-size:.95rem; display:flex; align-items:center; gap:10px; }
+      .page-card figcaption svg{ flex:none; }
+
+      /* ---------- bônus ---------- */
+      .bonus{ background:var(--cream); border-block:1px solid #eee3d0; }
+      .bonus-grid{ margin-top:44px; display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+      @media (max-width:900px){ .bonus-grid{ grid-template-columns:1fr; } }
+      .bonus-card{ background:#fff; border:1px solid #eadfce; border-top:5px solid var(--teal); border-radius:14px; padding:28px 26px; }
+      .bonus-card .b-tag{ font-family:"JetBrains Mono",monospace; font-size:.76rem; font-weight:600; color:var(--teal); letter-spacing:.06em; text-transform:uppercase; }
+      .bonus-card h3{ font-family:"Sora",sans-serif; font-size:1.22rem; font-weight:700; margin-top:10px; letter-spacing:-.01em; line-height:1.3; }
+      .bonus-card p{ margin-top:10px; color:var(--ink-2); font-size:.98rem; }
+      .bonus-card .b-big{ font-family:"Sora",sans-serif; font-weight:800; font-size:2.2rem; color:var(--orange); line-height:1; }
+
+      /* ---------- para quem ---------- */
+      .quem-grid{ margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+      @media (max-width:760px){ .quem-grid{ grid-template-columns:1fr; } }
+      .quem{ border-radius:var(--radius); padding:32px 30px; }
+      .quem.sim{ background:var(--orange-soft); border:1px solid #f6d7bf; }
+      .quem.nao{ background:#f4f2ee; border:1px solid var(--line); }
+      .quem h3{ font-family:"Sora",sans-serif; font-size:1.3rem; font-weight:700; display:flex; align-items:center; gap:11px; }
+      .quem ul{ margin-top:20px; display:grid; gap:14px; }
+      .quem li{ display:flex; gap:12px; font-size:1rem; line-height:1.55; color:var(--ink-2); }
+      .quem li svg{ flex:none; margin-top:3px; }
+
+      /* ---------- oferta ---------- */
+      .oferta{ background:var(--dark); color:#fff; position:relative; overflow:hidden; }
+      .oferta::before{ content:""; position:absolute; inset:0;
+        background:radial-gradient(560px 360px at 8% 100%, rgba(232,100,27,.18), transparent 60%); pointer-events:none; }
+      .oferta-grid{ position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:start; }
+      @media (max-width:900px){ .oferta-grid{ grid-template-columns:1fr; gap:36px; } }
+      .oferta .sec-tag{ background:rgba(232,100,27,.18); color:#ffb287; }
+      .oferta h2{ color:#fff; }
+      .inclui{ margin-top:28px; display:grid; gap:15px; }
+      .inclui li{ display:flex; gap:12px; color:rgba(255,255,255,.9); font-size:1.02rem; line-height:1.55; }
+      .inclui li svg{ flex:none; margin-top:3px; }
+      .garantia{ margin-top:34px; display:flex; gap:18px; align-items:flex-start; background:rgba(255,255,255,.05); border:1px solid var(--dark-line); border-radius:var(--radius); padding:22px 24px; }
+      .selo-7{ flex:none; width:74px; height:74px; border-radius:50%; border:2px dashed var(--orange); display:grid; place-items:center; text-align:center; transform:rotate(-8deg); }
+      .selo-7 b{ font-family:"Sora",sans-serif; font-size:1.25rem; line-height:1; color:#ffb287; display:block; }
+      .selo-7 small{ font-size:.6rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+      .garantia p{ color:rgba(255,255,255,.85); font-size:.97rem; }
+      .garantia p b{ color:#fff; }
+      .price-card{ background:#fff; color:var(--ink); border-radius:22px; padding:36px 34px; box-shadow:0 40px 70px -30px rgba(0,0,0,.6); }
+      .price-card .p-name{ font-family:"Sora",sans-serif; font-weight:700; font-size:1.05rem; color:var(--muted); }
+      .price-card .p-title{ font-family:"Sora",sans-serif; font-weight:800; font-size:1.5rem; letter-spacing:-.02em; margin-top:4px; line-height:1.25; }
+      .price{ margin-top:22px; display:flex; align-items:baseline; gap:8px; }
+      .price .cur{ font-family:"Sora",sans-serif; font-weight:700; font-size:1.4rem; color:var(--ink-2); }
+      .price .val{ font-family:"Sora",sans-serif; font-weight:800; font-size:3.6rem; letter-spacing:-.03em; line-height:1; }
+      .price-card .p-pay{ margin-top:8px; color:var(--ink-2); font-size:.98rem; }
+      .price-card .p-compare{ margin-top:14px; background:var(--orange-soft); color:var(--orange-dark); font-weight:600; font-size:.93rem; border-radius:10px; padding:10px 14px; }
+      .price-card .btn{ width:100%; margin-top:24px; }
+      .price-card .p-safe{ margin-top:16px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; font-size:.83rem; color:var(--muted); font-weight:600; }
+      .price-card .p-safe span{ display:inline-flex; align-items:center; gap:6px; }
+      .pendente{
+        margin-top:18px; border:1px dashed #d9a05a; background:#fff8ec; color:#7a4d12;
+        border-radius:12px; padding:13px 16px; font-size:.88rem; line-height:1.5;
+      }
+      .pendente b{ font-weight:700; }
+
+      /* ---------- faq ---------- */
+      .faq-list{ margin-top:40px; border-top:1px solid var(--line); }
+      .faq-item{ border-bottom:1px solid var(--line); }
+      .faq-q{
+        width:100%; display:flex; align-items:center; justify-content:space-between; gap:18px;
+        background:none; border:0; cursor:pointer; text-align:left;
+        font-family:"Sora",sans-serif; font-weight:700; font-size:1.08rem; color:var(--ink);
+        padding:22px 6px; min-height:56px;
+      }
+      .faq-q .chev{ flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; transition:transform .3s ease, background .3s ease; }
+      .faq-item.open .faq-q .chev{ transform:rotate(180deg); background:var(--orange-soft); border-color:#f6d7bf; }
+      .faq-a{ max-height:0; overflow:hidden; transition:max-height .38s ease; }
+      .faq-a p{ padding:0 6px 24px; color:var(--ink-2); max-width:46rem; }
+      @media (prefers-reduced-motion: reduce){ .faq-a, .faq-q .chev{ transition:none; } }
+
+      /* ---------- cta final ---------- */
+      .cta-final{ text-align:center; padding:96px 0; position:relative; overflow:hidden; }
+      .cta-final::before{ content:""; position:absolute; inset:0;
+        background:radial-gradient(520px 300px at 50% 110%, rgba(232,100,27,.14), transparent 65%); pointer-events:none; }
+      .cta-final .inner{ position:relative; max-width:40rem; margin-inline:auto; }
+      .cta-final h2{ font-size:clamp(2rem, 4.6vw, 3.1rem); }
+      .cta-final p{ margin-top:16px; color:var(--ink-2); font-size:1.12rem; }
+      .cta-final .btn{ margin-top:32px; }
+      .cta-final .micro{ margin-top:18px; font-size:.9rem; color:var(--muted); }
+
+      /* ---------- rodapé ---------- */
+      footer{ border-top:1px solid var(--line); padding:34px 0 110px; }
+      .foot{ display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; justify-content:space-between; color:var(--muted); font-size:.92rem; }
+      .foot .f-brand{ display:flex; align-items:center; gap:9px; font-weight:700; color:var(--ink); }
+      .foot a{ text-decoration:underline; text-underline-offset:3px; padding:6px 2px; display:inline-block; }
+      .foot .suporte-pendente{ border:1px dashed #d9a05a; background:#fff8ec; color:#7a4d12; border-radius:999px; padding:5px 13px; font-weight:600; }
+
+      /* ---------- sticky mobile cta ---------- */
+      .sticky-cta{
+        position:fixed; left:0; right:0; bottom:0; z-index:55;
+        background:rgba(255,255,255,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+        border-top:1px solid var(--line);
+        padding:10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display:none; align-items:center; gap:14px;
+        transform:translateY(110%); transition:transform .35s ease;
+      }
+      .sticky-cta.show{ transform:none; }
+      .sticky-cta .sc-price{ line-height:1.15; }
+      .sticky-cta .sc-price b{ font-family:"Sora",sans-serif; font-size:1.25rem; font-weight:800; display:block; }
+      .sticky-cta .sc-price small{ color:var(--muted); font-size:.74rem; font-weight:600; }
+      .sticky-cta .btn{ flex:1; min-height:50px; padding:12px 18px; font-size:.98rem; }
+      @media (max-width:760px){ .sticky-cta{ display:flex; } }
+      @media (prefers-reduced-motion: reduce){ .sticky-cta{ transition:none; } }
+    </style>
+  </head>
+  <body>
+    <div class="progress" id="progress" aria-hidden="true" style="transform: scaleX(0);"></div>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#topo" aria-label="Atalho — início">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.4" stroke-linecap="round"></path>
+            <circle cx="16" cy="5" r="3.4" fill="#12181f"></circle><circle cx="5" cy="25" r="3.4" fill="#12181f"></circle><circle cx="27" cy="25" r="3.4" fill="#12181f"></circle>
+          </svg>
+          <span>
+            <span class="brand-name">atalho<em>.</em></span><br>
+            <span class="brand-sub">Guias práticos de IA</span>
+          </span>
+        </a>
+        <a class="topbar-cta" href="https://pay.cakto.com.br/3ek5uij_1415884">Quero meu e-book · R$ 19,90</a>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- ============ HERO ============ -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="selo"><span class="dot"></span> E-book · 56 páginas</span>
+            <h1>Pare de só conversar com a IA. Coloque ela para <span class="hl">trabalhar</span> por você.</h1>
+            <p class="sub">O guia para quem não é de tecnologia: do zero ao avançado com agentes de IA que organizam arquivos, montam planilhas e automatizam tarefas por você — no Claude Code, no Codex e no Grok Bot.</p>
+            <div class="cta-row">
+              <a class="btn" href="https://pay.cakto.com.br/3ek5uij_1415884">Quero meu e-book por R$ 19,90 <span class="arr" aria-hidden="true">→</span></a>
+            </div>
+            <p class="micro">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> E-book em PDF, 56 páginas</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Acesso imediato</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Garantia de 7 dias</span>
+            </p>
+          </div>
+
+          <div class="book-zone">
+            <div class="book-wrap">
+            <div class="book" role="img" aria-label="Capa do e-book Agentes de IA no Dia a Dia, da Atalho">
+              <div class="b-brand">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.6" stroke-linecap="round"></path>
+                  <circle cx="16" cy="5" r="3.4" fill="#fff"></circle><circle cx="5" cy="25" r="3.4" fill="#fff"></circle><circle cx="27" cy="25" r="3.4" fill="#fff"></circle>
+                </svg>
+                Atalho · Guia completo
+              </div>
+              <h3>Agentes de IA <span>no Dia a Dia</span></h3>
+              <p class="b-sub">Do iniciante ao avançado, sem precisar programar.</p>
+              <div class="b-foot"><span>56 páginas · PDF</span><b>R$ 19,90</b></div>
+            </div>
+            </div>
+            <div class="chips-row">
+            <div class="chip chip-1">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" stroke="#bc4a0c" stroke-width="2" stroke-linejoin="round"></path><path d="M9 12h7M9 16h7" stroke="#bc4a0c" stroke-width="2" stroke-linecap="round"></path></svg></span>
+              <span>50 pedidos prontos<small>para copiar e colar</small></span>
+            </div>
+            <div class="chip chip-2">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.1 5.3L20 9l-4.2 3.9L17 19l-5-2.9L7 19l1.2-6.1L4 9l5.9-.7z" stroke="#bc4a0c" stroke-width="1.8" stroke-linejoin="round"></path></svg></span>
+              <span>5 skills prontas<small>o agente aprende a tarefa</small></span>
+            </div>
+            <div class="chip chip-3">
+              <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#bc4a0c" stroke-width="2"></rect><path d="M3 10h18M8 3v4M16 3v4" stroke="#bc4a0c" stroke-width="2" stroke-linecap="round"></path></svg></span>
+              <span>Plano de 30 dias<small>20 a 30 min por dia</small></span>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack">
+          <span><i></i>Organizar arquivos</span><span><i></i>Montar planilhas</span><span><i></i>Resumir documentos</span><span><i></i>Renomear PDFs em lote</span><span><i></i>Relatório semanal no seu formato</span><span><i></i>Posts no tom da sua marca</span><span><i></i>Conferência de notas fiscais</span><span><i></i>Ata de reunião automática</span>
+        </div>
+      </div>
+
+      <!-- ============ DORES ============ -->
+      <section aria-labelledby="dores-t">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">Antes de tudo</span>
+            <h2 id="dores-t">Você se reconhece em alguma destas?</h2>
+          </div>
+          <div class="dores-grid">
+            <article class="dor reveal">
+              <span class="n">1</span>
+              <div>
+                <h3>Usa o ChatGPT todo dia</h3>
+                <p>mas continua copiando e colando resposta, arrumando arquivo e montando planilha na mão.</p>
+              </div>
+            </article>
+            <article class="dor reveal" style="--d:1">
+              <span class="n">2</span>
+              <div>
+                <h3>Ouve falar de “agentes”</h3>
+                <p>e fica com a impressão de que é coisa de programador.</p>
+              </div>
+            </article>
+            <article class="dor reveal" style="--d:2">
+              <span class="n">3</span>
+              <div>
+                <h3>Já abriu um tutorial</h3>
+                <p>e desistiu na primeira tela preta com comando em inglês.</p>
+              </div>
+            </article>
+            <article class="dor reveal" style="--d:3">
+              <span class="n">4</span>
+              <div>
+                <h3>Quer ganhar tempo no trabalho</h3>
+                <p>e não sabe por onde começar sem gastar uma fortuna.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CHAT X AGENTE ============ -->
+      <section aria-labelledby="versus-t" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">A diferença</span>
+            <h2 id="versus-t">Chat responde. Agente faz.</h2>
+            <p>A maioria das pessoas usa a IA como conselheira: pergunta, recebe a resposta e faz o trabalho sozinha. Com um agente, a IA pega o arquivo, faz a tarefa e mostra o resultado.</p>
+          </div>
+          <div class="versus">
+            <div class="vs-card chat reveal">
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" stroke="#68727e" stroke-width="2" stroke-linejoin="round"></path></svg>
+                Usando o chat
+              </h3>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#b0413e" stroke-width="2.6" stroke-linecap="round"></path></svg> Você cola o texto, ele devolve uma sugestão</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#b0413e" stroke-width="2.6" stroke-linecap="round"></path></svg> Você copia e organiza tudo na mão</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#b0413e" stroke-width="2.6" stroke-linecap="round"></path></svg> Ele esquece seu jeito de trabalhar a cada conversa</li>
+              </ul>
+            </div>
+            <div class="vs-badge reveal" style="--d:1" aria-hidden="true">vs</div>
+            <div class="vs-card agent reveal" style="--d:2">
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.6" stroke-linecap="round"></path><circle cx="16" cy="5" r="3.2" fill="#fff"></circle><circle cx="5" cy="25" r="3.2" fill="#fff"></circle><circle cx="27" cy="25" r="3.2" fill="#fff"></circle></svg>
+                Usando um agente
+              </h3>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#7fd492" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Ele lê a pasta inteira e organiza os arquivos</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#7fd492" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Ele monta a planilha e salva no seu computador</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#7fd492" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Ele segue as regras que você deixou escritas, sempre</li>
+              </ul>
+              <div class="terminal" aria-hidden="true">
+                <div class="t-bar"><i></i><i></i><i></i></div>
+                <div class="t-body">
+                  <div><span class="prompt">você &gt;</span> <span id="typed"></span><span class="caret" id="caret"></span></div>
+                  <div id="termOut" style="margin-top:8px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TRILHA ============ -->
+      <section class="trilha" aria-labelledby="trilha-t">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">O caminho</span>
+            <h2 id="trilha-t">Uma trilha em três etapas, na ordem certa</h2>
+            <p>Cada etapa usa o que veio antes. Todo capítulo termina com um “Faça agora”: uma tarefa curta para praticar na hora.</p>
+          </div>
+          <div class="etapas">
+            <article class="etapa reveal">
+              <div class="e-num">01</div>
+              <div class="e-nivel">Etapa 1 · Iniciante</div>
+              <ul>
+                <li>O que é um agente e qual dos três escolher</li>
+                <li>Terminal sem medo</li>
+                <li>Instalação e primeira conversa</li>
+                <li>Suas primeiras tarefas reais</li>
+              </ul>
+            </article>
+            <article class="etapa reveal" style="--d:1">
+              <div class="e-num">02</div>
+              <div class="e-nivel">Etapa 2 · Intermediário</div>
+              <ul>
+                <li>Ensinar o agente a trabalhar do seu jeito</li>
+                <li>Skills: as habilidades do agente</li>
+                <li>Criar sua primeira skill</li>
+                <li>Receitas para o dia a dia</li>
+              </ul>
+            </article>
+            <article class="etapa reveal" style="--d:2">
+              <div class="e-num">03</div>
+              <div class="e-nivel">Etapa 3 · Avançado</div>
+              <ul>
+                <li>Um colega de IA 24 horas com o Grok Bot</li>
+                <li>Conectores e automações</li>
+                <li>Segurança, custos e limites</li>
+                <li>Plano de 30 dias por profissão</li>
+              </ul>
+            </article>
+          </div>
+          <div class="faca-agora reveal">
+            <b>“Faça agora”</b>
+            <p>Nada de só ler: cada capítulo fecha com uma tarefa curta, para você sair dele com algo pronto no seu computador.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SUMÁRIO ============ -->
+      <section aria-labelledby="dentro-t">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">Sumário completo</span>
+            <h2 id="dentro-t">Veja por dentro</h2>
+            <p>Escrito em linguagem simples, com cada palavra técnica explicada na primeira vez que aparece. Os comandos estão prontos para copiar.</p>
+          </div>
+          <ol class="caps reveal">
+            <li class="cap"><span class="c-num">01</span><span class="c-name">Do chat ao agente</span><span class="c-etapa">Iniciante</span></li>
+            <li class="cap"><span class="c-num">02</span><span class="c-name">Conheça os três agentes</span><span class="c-etapa">Iniciante</span></li>
+            <li class="cap"><span class="c-num">03</span><span class="c-name">Terminal sem medo</span><span class="c-etapa">Iniciante</span></li>
+            <li class="cap"><span class="c-num">04</span><span class="c-name">Instalação e primeira conversa</span><span class="c-etapa">Iniciante</span></li>
+            <li class="cap"><span class="c-num">05</span><span class="c-name">Suas primeiras tarefas de verdade</span><span class="c-etapa">Iniciante</span></li>
+            <li class="cap"><span class="c-num">06</span><span class="c-name">Ensine seu agente a trabalhar do seu jeito</span><span class="c-etapa">Intermediário</span></li>
+            <li class="cap"><span class="c-num">07</span><span class="c-name">Skills: as habilidades do seu agente</span><span class="c-etapa">Intermediário</span></li>
+            <li class="cap"><span class="c-num">08</span><span class="c-name">Criando sua primeira skill</span><span class="c-etapa">Intermediário</span></li>
+            <li class="cap"><span class="c-num">09</span><span class="c-name">Receitas para o dia a dia</span><span class="c-etapa">Intermediário</span></li>
+            <li class="cap"><span class="c-num">10</span><span class="c-name">Um colega de IA 24 horas com o Grok Bot</span><span class="c-etapa">Avançado</span></li>
+            <li class="cap"><span class="c-num">11</span><span class="c-name">Conectores e automações</span><span class="c-etapa">Avançado</span></li>
+            <li class="cap"><span class="c-num">12</span><span class="c-name">Segurança, custos e limites</span><span class="c-etapa">Avançado</span></li>
+            <li class="cap"><span class="c-num">13</span><span class="c-name">Plano de 30 dias e galeria de agentes</span><span class="c-etapa">Avançado</span></li>
+          </ol>
+          <div class="pages-preview">
+            <figure class="page-card reveal">
+              <div class="page-doc" aria-hidden="true">
+                <span class="pd-cap">CAPÍTULO 4</span>
+                <h4>Instalação e primeira conversa</h4>
+                <div class="lines"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <figcaption>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" stroke="#bc4a0c" stroke-width="2" stroke-linejoin="round"></path></svg>
+                Capítulo 4: instalação passo a passo
+              </figcaption>
+            </figure>
+            <figure class="page-card reveal" style="--d:1">
+              <div class="page-doc" aria-hidden="true">
+                <span class="pd-cap">CAPÍTULO 13</span>
+                <h4>Plano de 30 dias e galeria de agentes</h4>
+                <div class="lines"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <figcaption>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#bc4a0c" stroke-width="2"></rect><path d="M3 10h18M8 3v4M16 3v4" stroke="#bc4a0c" stroke-width="2" stroke-linecap="round"></path></svg>
+                Capítulo 13: plano de 30 dias
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BÔNUS ============ -->
+      <section class="bonus" aria-labelledby="bonus-t">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">Inclusos no e-book</span>
+            <h2 id="bonus-t">Três bônus para começar mais rápido</h2>
+            <p>Além dos 13 capítulos, você recebe três materiais prontos para usar junto com o guia.</p>
+          </div>
+          <div class="bonus-grid">
+            <article class="bonus-card reveal">
+              <span class="b-tag">Bônus 1</span>
+              <div class="b-big" style="margin-top:14px">50</div>
+              <h3>50 pedidos prontos para copiar</h3>
+              <p>Organização de pastas, planilhas, documentos, pesquisa e rotina. É só trocar o que está entre colchetes.</p>
+            </article>
+            <article class="bonus-card reveal" style="--d:1">
+              <span class="b-tag">Bônus 2</span>
+              <div class="b-big" style="margin-top:14px">5</div>
+              <h3>5 skills prontas</h3>
+              <p>Ata de reunião, relatório de vendas, post para redes sociais, organizar pasta e resumo semanal. Copie e o agente aprende a tarefa.</p>
+            </article>
+            <article class="bonus-card reveal" style="--d:2">
+              <span class="b-tag">Bônus 3</span>
+              <div class="b-big" style="margin-top:14px">✓</div>
+              <h3>Fontes oficiais conferidas</h3>
+              <p>Os links oficiais de cada ferramenta, com a data em que foram checados (dezembro de 2026), para você sempre conferir a versão atual.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PARA QUEM ============ -->
+      <section aria-labelledby="quem-t">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">Sendo direto</span>
+            <h2 id="quem-t">Para quem é — e para quem não é</h2>
+          </div>
+          <div class="quem-grid">
+            <div class="quem sim reveal">
+              <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e8641b"></circle><path d="M8 12.5 L11 15.5 L16.5 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                É para você se
+              </h3>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#bc4a0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Você já usa ChatGPT, Gemini ou Claude e sente que aproveita pouco</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#bc4a0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Você não programa e não quer aprender a programar</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#bc4a0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Você consegue instalar um aplicativo e seguir um passo a passo</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#bc4a0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Você quer tirar trabalho repetitivo da sua semana</li>
+              </ul>
+            </div>
+            <div class="quem nao reveal" style="--d:1">
+              <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#68727e"></circle><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path></svg>
+                Não é para você se
+              </h3>
+              <ul>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#68727e" stroke-width="2.6" stroke-linecap="round"></path></svg> Você já é programador e usa agentes todo dia</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#68727e" stroke-width="2.6" stroke-linecap="round"></path></svg> Você procura promessa de dinheiro fácil com IA</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#68727e" stroke-width="2.6" stroke-linecap="round"></path></svg> Você quer um curso em vídeo: este é um e-book em PDF</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OFERTA ============ -->
+      <section class="oferta" id="oferta" aria-labelledby="oferta-t">
+        <div class="wrap oferta-grid">
+          <div class="reveal">
+            <span class="sec-tag">Oferta</span>
+            <h2 id="oferta-t">Tudo isso por menos que um lanche</h2>
+            <ul class="inclui">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#e8641b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> E-book completo em PDF, 56 páginas, edição de dezembro de 2026</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#e8641b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Trilha iniciante, intermediário e avançado</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#e8641b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Bônus: 50 pedidos prontos e 5 skills para copiar</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#e8641b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Plano de 30 dias com 20 a 30 minutos por dia</li>
+            </ul>
+            <div class="garantia">
+              <div class="selo-7" aria-hidden="true"><span><b>7 dias</b><small>garantia</small></span></div>
+              <p><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso dentro de 7 dias e você recebe 100% do valor de volta, sem precisar explicar.</p>
+            </div>
+          </div>
+          <div class="price-card reveal" style="--d:1">
+            <p class="p-name">E-book · Atalho</p>
+            <p class="p-title">Agentes de IA no Dia a Dia</p>
+            <div class="price"><span class="cur">R$</span><span class="val">19,90</span></div>
+            <p class="p-pay">Pagamento único, no Pix ou no cartão</p>
+            <p class="p-compare">Menos do que um mês de assinatura de uma IA paga.</p>
+            <a class="btn" href="https://pay.cakto.com.br/3ek5uij_1415884" data-checkout="">Quero começar agora <span class="arr" aria-hidden="true">→</span></a>
+            <div class="p-safe">
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" stroke="#68727e" stroke-width="2" stroke-linejoin="round"></path></svg> Compra protegida</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" stroke="#68727e" stroke-width="2" stroke-linejoin="round"></path></svg> Acesso imediato</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#68727e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg> 7 dias de garantia</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section aria-labelledby="faq-t">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="sec-tag">Dúvidas comuns</span>
+            <h2 id="faq-t">Perguntas frequentes</h2>
+          </div>
+          <div class="faq-list reveal">
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Preciso saber programar?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>Não. O e-book foi escrito para quem nunca programou. O capítulo 3 ensina o pouco de terminal que você precisa, sem jargão. E os dois agentes principais também têm aplicativo, sem terminal.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Preciso pagar pelas ferramentas?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>Os agentes funcionam com as assinaturas das próprias empresas (Claude, ChatGPT e Grok). O capítulo 12 explica como funcionam os limites de uso de cada plano e como acompanhar o consumo para não gastar demais.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Funciona no Windows e no Mac?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>Sim. Os passos de instalação cobrem Windows, Mac e Linux.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">E se as ferramentas mudarem?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>Elas mudam rápido. Por isso o e-book traz os links oficiais com a data em que foram conferidos, e quem comprou recebe as edições atualizadas na área de membros.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Quanto tempo leva para aplicar?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>O plano de 30 dias pede de 20 a 30 minutos por dia. Já no primeiro capítulo prático você faz uma tarefa real com o agente.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Como recebo o e-book?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>Logo depois que o pagamento é aprovado, você recebe o acesso por e-mail. No Pix a liberação costuma ser imediata.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">É seguro deixar uma IA mexer nos meus arquivos?
+                <span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="#12181f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              </button>
+              <div class="faq-a"><p>O e-book ensina a trabalhar numa pasta de treino, a aprovar cada ação e a nunca entregar senhas ao agente.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA FINAL ============ -->
+      <section class="cta-final" aria-labelledby="final-t">
+        <div class="wrap inner reveal">
+          <h2 id="final-t">Comece hoje com 20 minutos.</h2>
+          <p>R$ 19,90, acesso imediato e 7 dias de garantia.</p>
+          <a class="btn" href="https://pay.cakto.com.br/3ek5uij_1415884">Quero meu e-book <span class="arr" aria-hidden="true">→</span></a>
+          <p class="micro">E-book em PDF · 56 páginas · pagamento único no Pix ou no cartão</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span class="f-brand">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 6 L27 24 M16 6 L5 24 M8.5 24 L23.5 24" stroke="#e8641b" stroke-width="2.4" stroke-linecap="round"></path>
+            <circle cx="16" cy="5" r="3.4" fill="#12181f"></circle><circle cx="5" cy="25" r="3.4" fill="#12181f"></circle><circle cx="27" cy="25" r="3.4" fill="#12181f"></circle>
+          </svg>
+          © 2026 Atalho · guias do iniciante ao avançado
+        </span>
+        <a href="https://www.instagram.com/atalho.ebooks/">Suporte: Instagram @atalho.ebooks</a>
+        <a href="privacidade.html">Política de privacidade</a>
+      </div>
+    </footer>
+
+    <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+      <div class="sc-price"><small>Pagamento único</small><b>R$ 19,90</b></div>
+      <a class="btn" href="https://pay.cakto.com.br/3ek5uij_1415884" tabindex="-1">Quero meu e-book</a>
+    </div>
+
+    <script>
+      (function(){
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* scroll progress */
+        var bar = document.getElementById("progress");
+        function onScroll(){
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          bar.style.transform = "scaleX(" + (max > 0 ? (h.scrollTop / max) : 0) + ")";
+          var sticky = document.getElementById("stickyCta");
+          var show = h.scrollTop > window.innerHeight * 0.85;
+          sticky.classList.toggle("show", show);
+          sticky.setAttribute("aria-hidden", show ? "false" : "true");
+          sticky.querySelector("a").tabIndex = show ? 0 : -1;
+        }
+        document.addEventListener("scroll", onScroll, { passive:true });
+        onScroll();
+
+        /* reveal on scroll */
+        var items = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !reduce) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+          items.forEach(function(el){ io.observe(el); });
+        } else {
+          items.forEach(function(el){ el.classList.add("in"); });
+        }
+
+        /* ticker: duplicate content for a seamless loop */
+        var track = document.getElementById("tickerTrack");
+        track.innerHTML += track.innerHTML;
+
+        /* FAQ accordion */
+        document.querySelectorAll(".faq-item").forEach(function(item){
+          var btn = item.querySelector(".faq-q");
+          var panel = item.querySelector(".faq-a");
+          btn.addEventListener("click", function(){
+            var open = item.classList.contains("open");
+            document.querySelectorAll(".faq-item.open").forEach(function(other){
+              other.classList.remove("open");
+              other.querySelector(".faq-a").style.maxHeight = "0px";
+              other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+            });
+            if (!open) {
+              item.classList.add("open");
+              panel.style.maxHeight = panel.scrollHeight + "px";
+              btn.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+
+        /* terminal typing demo */
+        var typed = document.getElementById("typed");
+        var out = document.getElementById("termOut");
+        var caret = document.getElementById("caret");
+        var phrase = "Separe os PDFs desta pasta por mês e renomeie com a data.";
+        var lines = [
+          "agente &gt; lendo 128 arquivos…",
+          "agente &gt; criando pastas 2026-09, 2026-10, 2026-11…"
+        ];
+        var done = "<span class=\"ok\">✓ pronto em segundos — 128 arquivos organizados</span>";
+        if (reduce) {
+          typed.textContent = phrase;
+          out.innerHTML = lines.join("<br>") + "<br>" + done;
+          caret.style.display = "none";
+        } else {
+          var started = false;
+          function typeLoop(){
+            var i = 0;
+            (function step(){
+              if (i <= phrase.length) {
+                typed.textContent = phrase.slice(0, i++);
+                setTimeout(step, 34);
+              } else {
+                setTimeout(function(){
+                  out.innerHTML = lines[0];
+                  setTimeout(function(){
+                    out.innerHTML = lines.join("<br>");
+                    setTimeout(function(){
+                      out.innerHTML = lines.join("<br>") + "<br>" + done;
+                      setTimeout(function(){
+                        out.innerHTML = ""; typed.textContent = ""; typeLoop();
+                      }, 5200);
+                    }, 700);
+                  }, 700);
+                }, 450);
+              }
+            })();
+          }
+          var tio = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if (e.isIntersecting && !started) { started = true; typeLoop(); tio.disconnect(); }
+            });
+          }, { threshold: 0.35 });
+          tio.observe(typed.closest(".terminal"));
+        }
+      })();
+    </script>
+</body></html>
