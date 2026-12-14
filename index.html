@@ -143,6 +143,16 @@
   a.card:hover .go, a.card:focus-visible .go{background:var(--orange)}
   a.card:hover .go svg{transform:translateX(4px)}
 
+
+  .info{display:flex; flex-direction:column; flex:1}
+  @media (min-width:980px){
+    .card.featured{grid-column:span 2; flex-direction:row; gap:30px; padding:22px 30px 22px 22px}
+    .card.featured .stage{flex:0 0 46%; margin-bottom:0}
+    .card.featured .book{width:min(230px, 70%)}
+    .card.featured .info{padding:14px 0 6px}
+    .card.featured h4{font-size:1.6rem}
+  }
+
   /* espaço do próximo guia */
   .card.next{background:transparent; border:2px dashed #d9ccb8; justify-content:center; text-align:center; align-items:center; padding:36px 28px}
   .card.next .ghost{width:120px; aspect-ratio:3/4.1; border-radius:4px 10px 10px 4px; border:2px dashed #cdbda5; display:grid; place-items:center; margin-bottom:22px; color:#b9a487}
@@ -250,11 +260,12 @@
 
       <div class="grid">
         <!--
-          Para lançar um novo e-book: copie o bloco <a class="card"> abaixo,
+          Para lançar um novo e-book: copie o bloco <a class="card featured"> abaixo (sem a palavra featured,
+          que deixa o card em destaque ocupando duas colunas),
           troque a pasta no href, a capa, as etiquetas, os itens e o preço,
           e atualize a contagem "1 publicado" lá em cima.
         -->
-        <a class="card" href="agentes-ia/" data-tilt>
+        <a class="card featured" href="agentes-ia/" data-tilt>
           <div class="stage">
             <div class="book" role="img" aria-label="Capa do e-book Agentes de IA no Dia a Dia">
               <div class="b-brand">
@@ -265,6 +276,7 @@
               <div class="b-foot">Do iniciante ao avançado, sem programar</div>
             </div>
           </div>
+          <div class="info">
           <div class="tags"><span class="tag">Inteligência artificial</span><span class="tag ok">Disponível</span></div>
           <h4>Agentes de IA no Dia a Dia</h4>
           <p>Coloque agentes de IA para organizar arquivos, montar planilhas e resumir documentos por você, sem saber programar.</p>
@@ -276,6 +288,7 @@
           <div class="card-foot">
             <span class="price">R$ 19,90<small>pagamento único</small></span>
             <span class="go">Ver o guia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
           </div>
         </a>
 
