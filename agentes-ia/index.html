@@ -382,6 +382,13 @@
       .sticky-cta .btn{ flex:1; min-height:50px; padding:12px 18px; font-size:.98rem; }
       @media (max-width:760px){ .sticky-cta{ display:flex; } }
       @media (prefers-reduced-motion: reduce){ .sticky-cta{ transition:none; } }
+      /* Continuar com Google: preenche nome e e-mail do checkout */
+      .g-fill{ margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+      .g-fill[hidden]{ display:none; }
+      .g-fill .g-or{ color:var(--muted); font-size:.82rem; font-weight:600; }
+      .g-fill .g-note{ color:var(--muted); font-size:.82rem; text-align:center; margin:0; max-width:34ch; }
+      .g-fill.ok .g-or, .g-fill.ok #g-btn{ display:none; }
+      .g-fill.ok .g-note{ color:var(--green); font-weight:700; }
     </style>
 <!-- Pixel da Meta: Atalho site -->
 <script>
@@ -760,6 +767,11 @@
             <p class="p-pay">Pagamento único, no Pix ou no cartão</p>
             <p class="p-compare">Menos do que um mês de assinatura de uma IA paga.</p>
             <a class="btn" href="https://pay.cakto.com.br/3ek5uij_1415884" data-checkout="">Quero começar agora <span class="arr" aria-hidden="true">→</span></a>
+            <div class="g-fill" id="g-fill" hidden>
+              <span class="g-or">ou</span>
+              <div id="g-btn"></div>
+              <p class="g-note" id="g-note" aria-live="polite">O checkout abre com seu nome e e-mail já preenchidos.</p>
+            </div>
             <div class="p-safe">
               <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" stroke="#68727e" stroke-width="2" stroke-linejoin="round"></path></svg> Compra protegida</span>
               <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" stroke="#68727e" stroke-width="2" stroke-linejoin="round"></path></svg> Acesso imediato</span>
@@ -961,4 +973,72 @@
         }
       })();
     </script>
+<script>
+  /* Continuar com Google (Google Identity Services, grátis).
+     Pega só nome e e-mail da conta Google e abre o checkout da Cakto já preenchido
+     (a Cakto aceita name, email e confirmEmail no link). Nada é guardado fora do navegador.
+     Com o ID vazio, nada aparece e a página segue igual. */
+  (function () {
+    var CLIENT_ID = '';
+    if (!CLIENT_ID) return;
+    var KEY = 'atalho-google';
+    var box = document.getElementById('g-fill');
+    var note = document.getElementById('g-note');
+
+    function decode(token) {
+      var p = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      p += '==='.slice((p.length + 3) % 4);
+      return JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(p), function (c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join('')));
+    }
+    function withData(href, d) {
+      var u = new URL(href);
+      u.searchParams.set('name', d.n);
+      u.searchParams.set('email', d.e);
+      u.searchParams.set('confirmEmail', d.e);
+      return u.toString().replace(/\+/g, '%20');
+    }
+    function apply(d) {
+      document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function (a) { a.href = withData(a.href, d); });
+      if (box) { box.hidden = false; box.classList.add('ok'); }
+      if (note) note.textContent = 'Pronto, ' + (d.n.split(' ')[0] || '') + ': o checkout abre com seu nome e e-mail.';
+    }
+    function onCredential(res) {
+      var c; try { c = decode(res.credential); } catch (e) { return; }
+      if (!c.email || c.email_verified === false) return;
+      var d = { n: c.name || '', e: c.email };
+      try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+      apply(d);
+      if (/^btn/.test(res.select_by || '')) {
+        if (window.fbq) fbq('track', 'InitiateCheckout', {value: 19.90, currency: 'BRL', content_name: 'Agentes de IA no Dia a Dia'});
+        setTimeout(function () { location.href = withData('https://pay.cakto.com.br/3ek5uij_1415884', d); }, 300);
+      }
+    }
+
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (saved && saved.e) { apply(saved); return; }
+
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.onload = function () {
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID, callback: onCredential, context: 'use',
+        auto_select: false, cancel_on_tap_outside: true, itp_support: true, use_fedcm_for_prompt: true
+      });
+      var el = document.getElementById('g-btn');
+      if (el && box) {
+        box.hidden = false;
+        google.accounts.id.renderButton(el, {
+          theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'pt-BR',
+          width: Math.min(360, Math.max(240, box.offsetWidth))
+        });
+      }
+      setTimeout(function () { google.accounts.id.prompt(); }, 4000);
+    };
+    document.head.appendChild(s);
+  })();
+</script>
 </body></html>
