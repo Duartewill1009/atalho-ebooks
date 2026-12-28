@@ -986,6 +986,10 @@
   (function () {
     var CLIENT_ID = '427658451767-iv9a7tr526cva3avkiuj06blmgme0mv1.apps.googleusercontent.com';
     if (!CLIENT_ID) return;
+    /* O Google bloqueia o login dentro dos navegadores embutidos (Instagram, Facebook, TikTok etc.):
+       lá o botão daria erro, então fica escondido e vale só o caminho normal. */
+    var ua = navigator.userAgent || '';
+    if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Bytedance|Line\/|; wv\)/i.test(ua)) return;
     var KEY = 'atalho-google';
     var boxes = document.querySelectorAll('.g-fill');
 
