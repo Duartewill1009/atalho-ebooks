@@ -323,6 +323,14 @@
       .price .cur{ font-family:"Sora",sans-serif; font-weight:700; font-size:1.4rem; color:var(--ink-2); }
       .price .val{ font-family:"Sora",sans-serif; font-weight:800; font-size:3.6rem; letter-spacing:-.03em; line-height:1; }
       .price-card .p-pay{ margin-top:8px; color:var(--ink-2); font-size:.98rem; }
+      .custo{ margin-top:16px; text-align:left; border:1px solid var(--line); border-radius:12px; padding:14px 16px; scroll-margin-top:96px; }
+      .custo .custo-t{ margin:0 0 8px; font-weight:700; font-size:.95rem; color:var(--ink); }
+      .custo dl{ margin:0; display:grid; gap:8px; }
+      .custo dl div{ display:grid; grid-template-columns:5.5rem 1fr; gap:10px; }
+      .custo dt{ font-weight:700; font-size:.86rem; color:var(--ink); }
+      .custo dd{ margin:0; font-size:.86rem; line-height:1.45; color:var(--muted); }
+      .custo .custo-n{ margin:10px 0 0; font-size:.82rem; color:var(--muted); }
+      .honesto a{ color:var(--orange-dark); font-weight:600; }
       .price-card .p-compare{ margin-top:14px; background:var(--orange-soft); color:var(--orange-dark); font-weight:600; font-size:.93rem; border-radius:10px; padding:10px 14px; }
       .price-card .btn{ width:100%; margin-top:24px; }
       .price-card .p-safe{ margin-top:16px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; font-size:.83rem; color:var(--muted); font-weight:600; }
@@ -436,7 +444,7 @@
           <div>
             <span class="selo"><span class="dot"></span> E-book · 56 páginas</span>
             <h1>Pare de só conversar com a IA. Coloque ela para <span class="hl">trabalhar</span> por você.</h1>
-            <p class="sub">O guia para quem não é de tecnologia: do zero ao avançado com agentes de IA que organizam arquivos, montam planilhas e automatizam tarefas por você — no Claude Code, no Codex e no Grok Bot.</p>
+            <p class="sub">Peça em português e a IA organiza suas pastas, monta planilhas, resume documentos e faz seus relatórios por você. Do zero ao avançado, sem programar.</p>
             <div class="cta-row">
               <a class="btn" href="#comprar" data-ir-oferta="">Quero meu e-book por R$ 19,90 <span class="arr" aria-hidden="true">→</span></a>
               <div class="g-fill g-topo" hidden><div class="g-btn"></div><p class="g-note" aria-live="polite"></p></div>
@@ -447,7 +455,7 @@
               <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Garantia de 7 dias</span>
               <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" stroke="#1d7a3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg> Pix ou cartão</span>
             </p>
-            <p class="honesto">Você só precisa de uma das três ferramentas, e o capítulo 2 ajuda a escolher. Elas têm planos próprios, cobrados à parte pelas empresas: o Claude Pro, por exemplo, custa US$ 20 por mês (valor de dezembro de 2026). O capítulo 12 ensina a controlar esse custo.</p>
+            <p class="honesto">Para usar, você precisa do plano pago de uma IA, cobrado à parte pela empresa. Uma só basta. <a href="#custo">Veja o custo total</a>.</p>
           </div>
 
           <div class="book-zone">
@@ -771,6 +779,14 @@
             <div class="price"><span class="cur">R$</span><span class="val">19,90</span></div>
             <p class="p-pay">Pagamento único, no Pix ou no cartão</p>
             <p class="p-compare">Menos do que um mês de assinatura de uma IA paga.</p>
+            <div class="custo" id="custo">
+              <p class="custo-t">Quanto custa no total</p>
+              <dl>
+                <div><dt>Este guia</dt><dd>R$ 19,90, uma vez só.</dd></div>
+                <div><dt>Para usar</dt><dd>O plano pago de uma IA, cobrado à parte pela empresa. Só uma basta: Claude Code, Codex ou Grok Bot. O Claude Pro, por exemplo, custa US$ 20 por mês (valor de dezembro de 2026).</dd></div>
+              </dl>
+              <p class="custo-n">O capítulo 2 ajuda a escolher a ferramenta, e o capítulo 12 ensina a controlar esse custo.</p>
+            </div>
             <a class="btn" href="https://pay.cakto.com.br/3ek5uij_1415884" data-checkout="">Quero começar agora <span class="arr" aria-hidden="true">→</span></a>
             <div class="g-fill g-oferta" hidden>
               <span class="g-or">ou</span>
