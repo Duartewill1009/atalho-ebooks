@@ -58,6 +58,8 @@
         backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
         border-bottom:1px solid var(--night-line); color:var(--on-night);
       }
+      .topbar.solida{ background:rgba(28,25,21,.94); }
+      .topbar{ transition:background-color .2s var(--ease); }
       .topbar-in{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; }
       .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; }
       .brand-name{ font-weight:600; font-size:1.15rem; letter-spacing:-.01em; }
@@ -713,8 +715,12 @@
 
         /* barra de compra no celular */
         var sticky = document.getElementById("stickyCta");
+        var topbar = document.querySelector(".topbar");
+        var cena = document.querySelector(".cena .hero");
         function onScroll(){
-          var show = document.documentElement.scrollTop > window.innerHeight * 0.85;
+          var y = document.documentElement.scrollTop;
+          topbar.classList.toggle("solida", y > cena.offsetHeight - 80);
+          var show = y > window.innerHeight * 0.85;
           sticky.classList.toggle("show", show);
           sticky.setAttribute("aria-hidden", show ? "false" : "true");
           sticky.querySelector("a").tabIndex = show ? 0 : -1;
