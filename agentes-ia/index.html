@@ -97,8 +97,7 @@
       .hero h1{ font-weight:500; font-size:clamp(2.4rem, 5.2vw, 4.25rem); line-height:1.04; letter-spacing:-.03em; max-width:15ch; }
       .hero .sub{ margin-top:24px; font-size:1.2rem; line-height:1.55; color:var(--on-night-2); max-width:34rem; }
       .cta-row{ margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; }
-      .hero .micro{ margin-top:20px; font-size:.9rem; color:var(--on-night-2); display:flex; flex-wrap:wrap; gap:6px 16px; }
-      .hero .micro span{ display:inline-flex; align-items:center; gap:6px; }
+      .hero .micro{ margin-top:20px; font-size:.9rem; color:var(--on-night-2); }
       .honesto{ margin-top:16px; max-width:32rem; font-size:.86rem; line-height:1.5; color:var(--on-night-2); padding-left:12px; border-left:2px solid rgba(255,255,255,.2); }
       .honesto a{ color:var(--accent-soft); font-weight:500; }
       @media (max-width:860px){
@@ -140,8 +139,8 @@
 
       /* lista de tarefas (substitui a faixa que corria) */
       .tarefas{ background:var(--night-2); color:var(--on-night-2); border-top:1px solid var(--night-line); }
-      .tarefas ul{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px 28px; padding:20px 0; font-size:.92rem; }
-      .tarefas li{ white-space:nowrap; }
+      .tarefas p{ padding:20px 0; font-size:.95rem; line-height:1.6; }
+      .tarefas .t-rot{ color:var(--on-night); font-weight:500; margin-right:6px; }
 
       /* ---------- seções ---------- */
       section{ padding:112px 0; }
@@ -164,7 +163,7 @@
       }
 
       /* chat x agente */
-      .versus{ display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:24px; align-items:stretch; }
+      .versus{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:stretch; }
       .vs-card{ border-radius:16px; padding:32px; border:1px solid var(--line); background:var(--card); }
       .vs-card h3{ font-weight:500; font-size:1.2rem; display:flex; align-items:center; gap:10px; }
       .vs-card ul{ margin-top:20px; display:grid; gap:14px; }
@@ -172,9 +171,15 @@
       .vs-card li svg{ margin-top:4px; }
       .vs-card.agent{ background:var(--night-2); border-color:var(--night-2); color:var(--on-night); }
       .vs-card.agent li{ color:var(--on-night-2); }
-      .registro{ margin-top:28px; border-radius:10px; background:var(--night); border:1px solid var(--night-line); padding:16px; font-size:.82rem; line-height:1.7; color:var(--on-night-2); }
+      .registro{ margin-top:0; border-radius:10px; background:var(--night); border:1px solid var(--night-line); padding:16px; font-size:.82rem; line-height:1.7; color:var(--on-night-2); }
       .registro .eu{ color:var(--on-night); }
       .registro .feito{ color:#7fc79a; }
+      .chat-reg{ background:var(--bg); border-color:var(--line); color:var(--muted); }
+      .chat-reg .eu{ color:var(--ink); }
+      .chat-reg .falta{ color:var(--ink-2); }
+      .vs-card{ display:flex; flex-direction:column; }
+      .vs-card .registro{ margin-top:auto; }
+      .vs-card ul{ margin-bottom:28px; }
       @media (max-width:860px){ .versus{ grid-template-columns:1fr; } }
 
       .cta-meio{ padding:0 0 112px; }
@@ -196,7 +201,9 @@
       .etapa + .etapa{ padding-left:20px; border-left:1px solid var(--line); }
       .etapa .e-nivel{ font-size:.88rem; color:var(--muted); }
       .etapa h3{ margin-top:4px; font-weight:500; font-size:1.3rem; letter-spacing:-.01em; }
-      .etapa ul{ margin-top:16px; display:grid; gap:10px; color:var(--ink-2); font-size:.98rem; }
+      .e-caps{ margin-top:16px; display:grid; }
+      .e-caps li{ display:grid; grid-template-columns:28px 1fr; gap:8px; padding:10px 0; border-top:1px solid var(--line); color:var(--ink-2); font-size:.98rem; line-height:1.45; }
+      .e-caps .c-num{ font-size:.78rem; color:var(--muted); padding-top:3px; }
       .faca-agora{ margin-top:48px; display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:baseline; padding:20px 24px; border-radius:12px; background:var(--bg); border:1px solid var(--line); }
       .faca-agora b{ font-weight:600; }
       .faca-agora p{ color:var(--ink-2); }
@@ -207,25 +214,19 @@
         .faca-agora{ grid-template-columns:1fr; }
       }
 
-      /* sumário */
-      .caps{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:48px; counter-reset:none; }
-      .cap{ display:grid; grid-template-columns:32px 1fr auto; gap:12px; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line); }
-      .cap .c-num{ font-size:.8rem; color:var(--muted); font-variant-numeric:tabular-nums; }
-      .cap .c-name{ font-weight:500; }
-      .cap .c-etapa{ font-size:.82rem; color:var(--muted); white-space:nowrap; }
-      @media (max-width:760px){ .caps{ grid-template-columns:1fr; } }
 
       /* bônus */
-      .bonus{ padding-top:0; }
-      .bonus-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
-      .bonus-card{ border-radius:16px; padding:32px; background:var(--card); border:1px solid var(--line); display:grid; grid-template-columns:auto 1fr; gap:4px 24px; align-items:start; }
-      .bonus-card .b-big{ grid-row:span 2; font-weight:500; font-size:3.5rem; line-height:1; letter-spacing:-.03em; color:var(--accent-ink); font-variant-numeric:tabular-nums; }
+      .bonus{ }
+      .bonus-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); border-radius:16px; background:var(--card); border:1px solid var(--line); }
+      .bonus-card + .bonus-card{ border-left:1px solid var(--line); }
+      .bonus-card{ padding:32px; display:grid; grid-template-columns:auto 1fr; gap:4px 24px; align-items:start; }
+      .bonus-card .b-big{ grid-row:span 2; font-weight:500; font-size:3.5rem; line-height:1; letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums; }
       .bonus-card h3{ font-weight:500; font-size:1.2rem; }
       .bonus-card p{ color:var(--ink-2); font-size:.98rem; }
-      @media (max-width:760px){ .bonus-grid{ grid-template-columns:1fr; } .bonus-card{ padding:24px; } }
+      @media (max-width:760px){ .bonus-grid{ grid-template-columns:1fr; } .bonus-card{ padding:24px; } .bonus-card + .bonus-card{ border-left:0; border-top:1px solid var(--line); } }
 
       /* para quem */
-      .quem-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
+      .quem-grid{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:24px; }
       .quem{ border-radius:16px; padding:32px; border:1px solid var(--line); background:var(--card); }
       .quem.nao{ background:transparent; }
       .quem h3{ font-weight:500; font-size:1.2rem; }
@@ -372,12 +373,7 @@
                 <a class="btn" href="#comprar" data-ir-oferta="">Quero meu e-book por R$ 19,90</a>
                 <div class="g-fill g-topo" hidden><div class="g-btn"></div><p class="g-note" aria-live="polite"></p></div>
               </div>
-              <p class="micro">
-                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> E-book em PDF, 56 páginas</span>
-                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Acesso imediato</span>
-                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Garantia de 7 dias</span>
-                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Pix ou cartão</span>
-              </p>
+              <p class="micro">PDF de 56 páginas, acesso imediato, garantia de 7 dias, Pix ou cartão</p>
               <p class="honesto">Para usar, você precisa do plano pago de uma IA, cobrado à parte pela empresa. Uma só basta. <a href="#custo">Veja o custo total</a>.</p>
             </div>
 
@@ -400,9 +396,7 @@
         </div>
 
         <div class="tarefas">
-          <ul class="wrap" aria-label="Tarefas que o e-book ensina">
-            <li>Organizar arquivos</li><li>Montar planilhas</li><li>Resumir documentos</li><li>Renomear PDFs em lote</li><li>Relatório semanal no seu formato</li><li>Posts no tom da sua marca</li><li>Conferência de notas fiscais</li><li>Ata de reunião automática</li>
-          </ul>
+          <p class="wrap"><span class="t-rot">O e-book ensina a pedir</span> organizar arquivos, montar planilhas, resumir documentos, renomear PDFs em lote, relatório semanal no seu formato, posts no tom da sua marca, conferência de notas fiscais e ata de reunião.</p>
         </div>
 
         <!-- ============ DORES ============ -->
@@ -438,6 +432,12 @@
                 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#9a9083" stroke-width="1.8" stroke-linecap="round"/></svg> Você copia e organiza tudo na mão</li>
                 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="#9a9083" stroke-width="1.8" stroke-linecap="round"/></svg> Ele esquece seu jeito de trabalhar a cada conversa</li>
               </ul>
+              <div class="registro chat-reg mono" aria-label="Exemplo de conversa com um chat">
+                <div class="eu">você › Separe os PDFs desta pasta por mês e renomeie com a data.</div>
+                <div>chat › Não consigo ver sua pasta. Siga estes passos:</div>
+                <div>chat › 1. Abra a pasta. 2. Crie uma pasta por mês…</div>
+                <div class="falta">você faz o resto, arquivo por arquivo</div>
+              </div>
             </div>
             <div class="vs-card agent">
               <h3>Usando um agente</h3>
@@ -469,7 +469,7 @@
         <div class="wrap">
           <div class="sec-head">
             <h2 id="trilha-t">Uma trilha em três etapas, na ordem certa</h2>
-            <p>Cada etapa usa o que veio antes. Todo capítulo termina com um “Faça agora”: uma tarefa curta para praticar na hora.</p>
+            <p>São 13 capítulos em linguagem simples, com cada palavra técnica explicada na primeira vez que aparece. Cada etapa usa o que veio antes, e os comandos estão prontos para copiar.</p>
           </div>
           <div class="mapa" role="img" aria-label="Os 13 capítulos: 5 na etapa iniciante, 4 na intermediária e 4 na avançada">
             <div class="mapa-barra"><span></span><span></span><span></span></div>
@@ -479,63 +479,39 @@
             <article class="etapa">
               <p class="e-nivel">Capítulos 1 a 5</p>
               <h3>Iniciante</h3>
-              <ul>
-                <li>O que é um agente e qual dos três escolher</li>
-                <li>Terminal sem medo</li>
-                <li>Instalação e primeira conversa</li>
-                <li>Suas primeiras tarefas reais</li>
-              </ul>
+              <ol class="e-caps">
+                <li><span class="c-num mono">01</span>Do chat ao agente</li>
+                <li><span class="c-num mono">02</span>Conheça os três agentes</li>
+                <li><span class="c-num mono">03</span>Terminal sem medo</li>
+                <li><span class="c-num mono">04</span>Instalação e primeira conversa</li>
+                <li><span class="c-num mono">05</span>Suas primeiras tarefas de verdade</li>
+              </ol>
             </article>
             <article class="etapa">
               <p class="e-nivel">Capítulos 6 a 9</p>
               <h3>Intermediário</h3>
-              <ul>
-                <li>Ensinar o agente a trabalhar do seu jeito</li>
-                <li>Skills: as habilidades do agente</li>
-                <li>Criar sua primeira skill</li>
-                <li>Receitas para o dia a dia</li>
-              </ul>
+              <ol class="e-caps">
+                <li><span class="c-num mono">06</span>Ensine seu agente a trabalhar do seu jeito</li>
+                <li><span class="c-num mono">07</span>Skills: as habilidades do seu agente</li>
+                <li><span class="c-num mono">08</span>Criando sua primeira skill</li>
+                <li><span class="c-num mono">09</span>Receitas para o dia a dia</li>
+              </ol>
             </article>
             <article class="etapa">
               <p class="e-nivel">Capítulos 10 a 13</p>
               <h3>Avançado</h3>
-              <ul>
-                <li>Um colega de IA 24 horas com o Grok Bot</li>
-                <li>Conectores e automações</li>
-                <li>Segurança, custos e limites</li>
-                <li>Plano de 30 dias por profissão</li>
-              </ul>
+              <ol class="e-caps">
+                <li><span class="c-num mono">10</span>Um colega de IA 24 horas com o Grok Bot</li>
+                <li><span class="c-num mono">11</span>Conectores e automações</li>
+                <li><span class="c-num mono">12</span>Segurança, custos e limites</li>
+                <li><span class="c-num mono">13</span>Plano de 30 dias e galeria de agentes</li>
+              </ol>
             </article>
           </div>
           <div class="faca-agora">
             <b>Faça agora</b>
-            <p>Nada de só ler: cada capítulo fecha com uma tarefa curta, para você sair dele com algo pronto no seu computador.</p>
+            <p>Todo capítulo termina com uma tarefa curta, para você sair dele com algo pronto no seu computador.</p>
           </div>
-        </div>
-      </section>
-
-      <!-- ============ SUMÁRIO ============ -->
-      <section aria-labelledby="dentro-t">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 id="dentro-t">Veja por dentro</h2>
-            <p>Escrito em linguagem simples, com cada palavra técnica explicada na primeira vez que aparece. Os comandos estão prontos para copiar.</p>
-          </div>
-          <ol class="caps">
-            <li class="cap"><span class="c-num mono">01</span><span class="c-name">Do chat ao agente</span><span class="c-etapa">Iniciante</span></li>
-            <li class="cap"><span class="c-num mono">02</span><span class="c-name">Conheça os três agentes</span><span class="c-etapa">Iniciante</span></li>
-            <li class="cap"><span class="c-num mono">03</span><span class="c-name">Terminal sem medo</span><span class="c-etapa">Iniciante</span></li>
-            <li class="cap"><span class="c-num mono">04</span><span class="c-name">Instalação e primeira conversa</span><span class="c-etapa">Iniciante</span></li>
-            <li class="cap"><span class="c-num mono">05</span><span class="c-name">Suas primeiras tarefas de verdade</span><span class="c-etapa">Iniciante</span></li>
-            <li class="cap"><span class="c-num mono">06</span><span class="c-name">Ensine seu agente a trabalhar do seu jeito</span><span class="c-etapa">Intermediário</span></li>
-            <li class="cap"><span class="c-num mono">07</span><span class="c-name">Skills: as habilidades do seu agente</span><span class="c-etapa">Intermediário</span></li>
-            <li class="cap"><span class="c-num mono">08</span><span class="c-name">Criando sua primeira skill</span><span class="c-etapa">Intermediário</span></li>
-            <li class="cap"><span class="c-num mono">09</span><span class="c-name">Receitas para o dia a dia</span><span class="c-etapa">Intermediário</span></li>
-            <li class="cap"><span class="c-num mono">10</span><span class="c-name">Um colega de IA 24 horas com o Grok Bot</span><span class="c-etapa">Avançado</span></li>
-            <li class="cap"><span class="c-num mono">11</span><span class="c-name">Conectores e automações</span><span class="c-etapa">Avançado</span></li>
-            <li class="cap"><span class="c-num mono">12</span><span class="c-name">Segurança, custos e limites</span><span class="c-etapa">Avançado</span></li>
-            <li class="cap"><span class="c-num mono">13</span><span class="c-name">Plano de 30 dias e galeria de agentes</span><span class="c-etapa">Avançado</span></li>
-          </ol>
         </div>
       </section>
 
@@ -546,7 +522,7 @@
             <h2 id="bonus-t">Dois bônus para começar mais rápido</h2>
             <p>Além dos 13 capítulos, você recebe dois materiais prontos para usar junto com o guia.</p>
           </div>
-          <div class="bonus-grid">
+          <div class="bonus-grid painel">
             <article class="bonus-card">
               <div class="b-big">50</div>
               <h3>Prompts prontos para copiar</h3>
@@ -575,10 +551,10 @@
             <div class="quem sim">
               <h3>É para você se</h3>
               <ul>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#a9470c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você já usa ChatGPT, Gemini ou Claude e sente que aproveita pouco</li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#a9470c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você não programa e não quer aprender a programar</li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#a9470c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você consegue instalar um aplicativo e seguir um passo a passo</li>
-                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#a9470c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você quer tirar trabalho repetitivo da sua semana</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4f483f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você já usa ChatGPT, Gemini ou Claude e sente que aproveita pouco</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4f483f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você não programa e não quer aprender a programar</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4f483f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você consegue instalar um aplicativo e seguir um passo a passo</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4f483f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Você quer tirar trabalho repetitivo da sua semana</li>
               </ul>
             </div>
             <div class="quem nao">
@@ -597,7 +573,7 @@
       <section class="oferta" id="oferta" aria-labelledby="oferta-t">
         <div class="wrap oferta-grid">
           <div>
-            <h2 id="oferta-t">Tudo isso por menos que um lanche</h2>
+            <h2 id="oferta-t">O que você recebe</h2>
             <ul class="inclui">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#f0a46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> E-book completo em PDF, 56 páginas, edição de dezembro de 2026</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#f0a46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Trilha iniciante, intermediário e avançado</li>
@@ -610,11 +586,10 @@
             </div>
           </div>
           <div class="price-card" id="comprar">
-            <p class="p-name">E-book Atalho</p>
+            <p class="p-name">E-book em PDF</p>
             <p class="p-title">Agentes de IA no Dia a Dia</p>
             <div class="price"><span class="cur">R$</span><span class="val">19,90</span></div>
             <p class="p-pay">Pagamento único, no Pix ou no cartão</p>
-            <p class="p-compare">Menos do que um mês de assinatura de uma IA paga.</p>
             <div class="custo" id="custo">
               <p class="custo-t">Quanto custa no total</p>
               <dl>
@@ -868,7 +843,7 @@
         var el = b.querySelector('.g-btn'); if (!el) return;
         b.hidden = false;
         google.accounts.id.renderButton(el, {
-          theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'pt-BR',
+          theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', locale: 'pt-BR',
           width: b.classList.contains('g-topo') ? 260 : Math.min(360, Math.max(240, b.offsetWidth))
         });
       });
