@@ -1029,6 +1029,40 @@
       }
     }
 
+    var CAKTO = 'https://pay.cakto.com.br/3ek5uij_1415884';
+    var tokenClient = null;
+    function goCheckout(d) {
+      if (window.fbq && !window.__icContado) { window.__icContado = true; fbq('track', 'InitiateCheckout', {value: 19.90, currency: 'BRL', content_name: 'Agentes de IA no Dia a Dia'}); }
+      location.href = d ? withData(CAKTO, d) : CAKTO;
+    }
+    function onToken(t) {
+      if (!t || !t.access_token) { goCheckout(null); return; }
+      fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + t.access_token } })
+        .then(function (r) { return r.json(); })
+        .then(function (u) {
+          if (!u.email || u.email_verified === false) { goCheckout(null); return; }
+          var d = { n: u.name || '', e: u.email };
+          try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+          apply(d);
+          goCheckout(d);
+        })
+        .catch(function () { goCheckout(null); });
+    }
+    /* Todo botão de compra: rola até a caixa de preço (o custo total fica na tela)
+       e abre a escolha da conta Google. Se a pessoa fechar a janela, segue para o checkout normal. */
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[data-ir-oferta], a[data-checkout]');
+      if (!a) return;
+      var d = null;
+      try { d = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+      if (d && d.e) { ev.preventDefault(); goCheckout(d); return; }
+      if (!tokenClient) return;
+      ev.preventDefault();
+      var box = document.getElementById('comprar');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { tokenClient.requestAccessToken({ prompt: 'select_account' }); } catch (e) { goCheckout(null); }
+    }, true);
+
     var saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (saved && saved.e) { apply(saved); return; }
@@ -1048,6 +1082,10 @@
           theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'pt-BR',
           width: b.classList.contains('g-topo') ? 260 : Math.min(360, Math.max(240, b.offsetWidth))
         });
+      });
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID, scope: 'openid email profile', callback: onToken,
+        error_callback: function () { goCheckout(null); }
       });
       setTimeout(function () { google.accounts.id.prompt(); }, 4000);
     };
