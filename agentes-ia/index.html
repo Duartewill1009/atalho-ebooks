@@ -121,21 +121,22 @@
       .j-bar .j-tag{ margin-left:auto; font-size:.75rem; color:var(--on-night-2); opacity:.8; }
       .j-pedido{ padding:16px 16px 4px; font-size:.95rem; line-height:1.5; }
       .j-pedido b{ font-weight:500; color:var(--accent-soft); }
-      .j-lista{ padding:8px 8px 4px; }
-      .j-lista li{ display:grid; grid-template-columns:18px minmax(0,1fr); gap:10px; align-items:start; padding:10px 8px; border-radius:8px; }
-      .j-lista li + li{ border-top:1px solid var(--night-line); border-radius:0; }
-      .j-ic{ margin-top:3px; }
-      .j-ic .ok{ opacity:0; transition:opacity .3s var(--ease); }
-      .j-ic .pdf{ transition:opacity .3s var(--ease); }
-      .j-nomes{ display:grid; min-width:0; font-size:.82rem; line-height:1.45; }
-      .j-nomes .de{ color:var(--on-night-2); text-decoration:line-through; text-decoration-color:rgba(180,170,156,.6); opacity:.8; }
-      .j-nomes .para{ color:var(--on-night); opacity:.25; transition:opacity .4s var(--ease); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .j-lista li.feito .para{ opacity:1; }
-      .j-lista li.feito .ok{ opacity:1; }
-      .j-lista li.feito .pdf{ opacity:0; }
-      .j-pe{ display:flex; justify-content:space-between; gap:12px; padding:12px 16px; border-top:1px solid var(--night-line); font-size:.78rem; color:var(--on-night-2); }
-      .j-pe .prog{ font-variant-numeric:tabular-nums; }
-      @media (max-width:560px){ .j-nomes{ font-size:.75rem; } }
+      .gastos{ padding:12px 16px 4px; display:grid; gap:10px; }
+      .gastos li{ display:grid; grid-template-columns:7.5rem minmax(0,1fr) auto; gap:12px; align-items:center; font-size:.88rem; }
+      .g-cat{ color:var(--on-night-2); }
+      .g-barra{ height:8px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; }
+      .g-barra i{ display:block; height:100%; width:100%; border-radius:4px; background:#8f8676; transform-origin:0 50%; transform:scaleX(var(--w)); }
+      .gastos li.topo .g-barra i{ background:var(--accent); }
+      .gastos li.topo .g-cat{ color:var(--on-night); }
+      .g-val{ font-size:.82rem; color:var(--on-night); font-variant-numeric:tabular-nums; text-align:right; min-width:6.5rem; }
+      .j-total{ display:flex; justify-content:space-between; gap:12px; margin:8px 16px 0; padding:12px 0; border-top:1px solid var(--night-line); font-weight:500; }
+      .j-total .mono{ font-variant-numeric:tabular-nums; }
+      .j-pe .mono{ font-size:.76rem; }
+      @media (prefers-reduced-motion: no-preference){
+        .gastos .g-barra i{ animation:barra .7s var(--ease) both; animation-delay:calc(.25s + var(--d, 0) * 80ms); }
+        @keyframes barra{ from{ transform:scaleX(0); } to{ transform:scaleX(var(--w)); } }
+      }
+      @media (max-width:560px){ .gastos li{ grid-template-columns:6.5rem minmax(0,1fr) auto; font-size:.82rem; } .g-val{ min-width:5.5rem; } .j-pe .mono{ display:none; } }
 
       /* lista de tarefas (substitui a faixa que corria) */
       .tarefas{ background:var(--night-2); color:var(--on-night-2); border-top:1px solid var(--night-line); }
@@ -162,6 +163,26 @@
         .dor, .dor:nth-child(even){ padding:24px 0; border-right:0; }
       }
 
+
+      /* o que você pode pedir */
+      .pedidos{ background:var(--card); border-bottom:1px solid var(--line); }
+      .casos{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; border-top:1px solid var(--line); }
+      .caso{ display:flex; flex-direction:column; gap:10px; padding:28px 28px 28px 0; border-bottom:1px solid var(--line); }
+      .caso:not(:nth-child(3n+1)){ padding-left:28px; border-left:1px solid var(--line); }
+      .caso-area{ font-size:.85rem; color:var(--muted); }
+      .caso-pedido{ font-weight:500; font-size:1.12rem; line-height:1.4; letter-spacing:-.005em; }
+      .caso-res{ color:var(--ink-2); font-size:.96rem; }
+      .caso-ref{ margin-top:auto; padding-top:6px; font-size:.8rem; color:var(--accent-ink); }
+      @media (max-width:900px){
+        .casos{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+        .caso:not(:nth-child(3n+1)){ padding-left:0; border-left:0; }
+        .caso:nth-child(even){ padding-left:24px; border-left:1px solid var(--line); }
+        .caso{ padding-right:24px; }
+      }
+      @media (max-width:600px){
+        .casos{ grid-template-columns:1fr; }
+        .caso, .caso:nth-child(even){ padding:24px 0; border-left:0; }
+      }
       /* chat x agente */
       .versus{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:stretch; }
       .vs-card{ border-radius:16px; padding:32px; border:1px solid var(--line); background:var(--card); }
@@ -377,26 +398,28 @@
               <p class="honesto">Para usar, você precisa do plano pago de uma IA, cobrado à parte pela empresa. Uma só basta. <a href="#custo">Veja o custo total</a>.</p>
             </div>
 
-            <figure class="janela" aria-label="Exemplo: o agente renomeia os PDFs de uma pasta com a data e o nome do fornecedor">
+            <figure class="janela" aria-label="Exemplo: o agente lê os comprovantes do mês e monta a planilha dos gastos por categoria">
               <div class="j-bar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                <span class="mono">Documentos / Notas de novembro</span>
+                <span class="mono">Documentos / Comprovantes de novembro</span>
                 <span class="j-tag">exemplo</span>
               </div>
-              <p class="j-pedido">Você pede: <b>“Renomeie os PDFs desta pasta com a data e o fornecedor.”</b></p>
-              <ul class="j-lista" id="jLista">
-                <li><span class="j-ic" style="position:relative"><svg class="pdf" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="position:absolute;inset:0"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="j-nomes mono"><span class="de">scan0042.pdf</span><span class="para">2026-11-03_nota-fiscal_papelaria-central.pdf</span></span></li>
-                <li><span class="j-ic" style="position:relative"><svg class="pdf" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="position:absolute;inset:0"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="j-nomes mono"><span class="de">IMG_20261108.pdf</span><span class="para">2026-11-08_recibo_aluguel-sala.pdf</span></span></li>
-                <li><span class="j-ic" style="position:relative"><svg class="pdf" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="position:absolute;inset:0"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="j-nomes mono"><span class="de">documento (3).pdf</span><span class="para">2026-11-14_boleto_internet.pdf</span></span></li>
-                <li><span class="j-ic" style="position:relative"><svg class="pdf" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="#b4aa9c" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="position:absolute;inset:0"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#7fc79a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="j-nomes mono"><span class="de">nf-final-v2.pdf</span><span class="para">2026-11-21_nota-fiscal_grafica-sol.pdf</span></span></li>
+              <p class="j-pedido">Você pede: <b>“Leia os comprovantes de novembro e monte a planilha dos meus gastos por categoria.”</b></p>
+              <ul class="gastos" id="jGastos">
+                <li class="topo"><span class="g-cat">Mercado</span><span class="g-barra"><i style="--w:1.000;--d:0"></i></span><span class="g-val mono">R$ 1.284,30</span></li>
+                <li><span class="g-cat">Contas da casa</span><span class="g-barra"><i style="--w:0.500;--d:1"></i></span><span class="g-val mono">R$ 642,10</span></li>
+                <li><span class="g-cat">Transporte</span><span class="g-barra"><i style="--w:0.319;--d:2"></i></span><span class="g-val mono">R$ 410,00</span></li>
+                <li><span class="g-cat">Lazer</span><span class="g-barra"><i style="--w:0.186;--d:3"></i></span><span class="g-val mono">R$ 238,90</span></li>
+                <li><span class="g-cat">Farmácia</span><span class="g-barra"><i style="--w:0.145;--d:4"></i></span><span class="g-val mono">R$ 186,20</span></li>
               </ul>
-              <div class="j-pe"><span>O agente lê cada arquivo antes de renomear</span><span class="prog mono" id="jProg">0 de 4</span></div>
+              <div class="j-total"><span>Total do mês</span><span class="mono">R$ 2.761,50</span></div>
+              <div class="j-pe"><span>23 comprovantes lidos, planilha salva na pasta</span><span class="mono">gastos-novembro.xlsx</span></div>
             </figure>
           </div>
         </div>
 
         <div class="tarefas">
-          <p class="wrap"><span class="t-rot">O e-book ensina a pedir</span> organizar arquivos, montar planilhas, resumir documentos, renomear PDFs em lote, relatório semanal no seu formato, posts no tom da sua marca, conferência de notas fiscais e ata de reunião.</p>
+          <p class="wrap"><span class="t-rot">O e-book ensina a pedir</span> planilha de gastos, resumo de contratos e contas, ata de reunião, relatório de vendas, posts no tom da sua marca, pesquisa com fontes e rotinas que avisam no seu celular.</p>
         </div>
 
         <!-- ============ DORES ============ -->
@@ -417,8 +440,56 @@
     </div>
 
     <div class="resto">
+      <!-- ============ O QUE VOCÊ PODE PEDIR ============ -->
+      <section class="pedidos" aria-labelledby="pedidos-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="pedidos-t">O que você pode pedir ao agente</h2>
+            <p>Tarefas de casa e do trabalho que hoje você faz na mão. Cada uma aparece no e-book, com o prompt pronto ou a skill para copiar.</p>
+          </div>
+          <div class="casos">
+            <article class="caso">
+              <p class="caso-area">Casa e dinheiro</p>
+              <p class="caso-pedido">“Leia os comprovantes do mês e monte a planilha dos meus gastos por categoria.”</p>
+              <p class="caso-res">Você vê para onde foi o dinheiro, sem digitar nota por nota.</p>
+              <p class="caso-ref">Capítulo 9</p>
+            </article>
+            <article class="caso">
+              <p class="caso-area">Casa e dinheiro</p>
+              <p class="caso-pedido">“Leia o contrato do aluguel e a conta de internet e me diga valores e vencimentos.”</p>
+              <p class="caso-res">Um resumo com as datas e os valores de cada documento. Você confere os números no original.</p>
+              <p class="caso-ref">Capítulo 5</p>
+            </article>
+            <article class="caso">
+              <p class="caso-area">Trabalho</p>
+              <p class="caso-pedido">“Transforme as anotações da reunião numa ata com tarefas e responsáveis.”</p>
+              <p class="caso-res">A ata sai no mesmo formato toda vez, porque vira uma skill.</p>
+              <p class="caso-ref">Skill pronta</p>
+            </article>
+            <article class="caso">
+              <p class="caso-area">Trabalho</p>
+              <p class="caso-pedido">“Monte o relatório de vendas da semana a partir desta planilha.”</p>
+              <p class="caso-res">O relatório sai no seu modelo, igual toda semana.</p>
+              <p class="caso-ref">Skill pronta</p>
+            </article>
+            <article class="caso">
+              <p class="caso-area">Conteúdo</p>
+              <p class="caso-pedido">“Escreva três posts para esta semana no tom da minha marca.”</p>
+              <p class="caso-res">Rascunhos prontos para você revisar e publicar quando quiser.</p>
+              <p class="caso-ref">Skill pronta</p>
+            </article>
+            <article class="caso">
+              <p class="caso-area">Rotina</p>
+              <p class="caso-pedido">“Toda segunda de manhã, pesquise as novidades do meu setor e me mande um resumo.”</p>
+              <p class="caso-res">O resumo chega no seu celular, com as fontes para conferir.</p>
+              <p class="caso-ref">Capítulo 10</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ CHAT X AGENTE ============ -->
-      <section aria-labelledby="versus-t" style="padding-top:0">
+      <section aria-labelledby="versus-t">
         <div class="wrap">
           <div class="sec-head">
             <h2 id="versus-t">Chat responde. Agente faz.</h2>
@@ -736,12 +807,6 @@
           });
         });
 
-        /* janela do agente: renomeia os quatro arquivos uma vez */
-        var itens = document.querySelectorAll("#jLista li");
-        var prog = document.getElementById("jProg");
-        function marcar(i){ itens[i].classList.add("feito"); prog.textContent = (i + 1) + " de " + itens.length; }
-        if (reduce) { for (var k = 0; k < itens.length; k++) marcar(k); }
-        else { itens.forEach(function(_, i){ setTimeout(function(){ marcar(i); }, 900 + i * 650); }); }
       })();
     </script>
 <script>
