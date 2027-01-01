@@ -315,6 +315,12 @@
       @media (max-width:760px){ .foot .credito{ margin-left:0; } }
 
 
+      @media (prefers-reduced-motion: no-preference){
+        .escolha[open]{ animation:escAbre .28s cubic-bezier(.2,.8,.2,1); }
+        .escolha[open]::backdrop{ animation:escFundo .28s ease-out; }
+      }
+      @keyframes escAbre{ from{ opacity:0; transform:translateY(12px) scale(.98); } to{ opacity:1; transform:none; } }
+      @keyframes escFundo{ from{ opacity:0; } to{ opacity:1; } }
       /* escolha: Google ou pagamento direto */
       .escolha{ width:min(420px, calc(100% - 32px)); border:0; border-radius:16px; padding:28px 24px 20px; background:var(--card); color:var(--ink); box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
       .escolha::backdrop{ background:rgba(20,18,15,.55); }
@@ -795,6 +801,57 @@
       <p class="esc-nota">Você preenche nome e e-mail na página de pagamento.</p>
     </dialog>
 
+    <script>
+      /* Rolagem suave própria: começa devagar, acelera e desacelera perto do fim.
+         Vale para todo link interno (#comprar, #custo...). Respeita quem pediu menos movimento. */
+      (function () {
+        var raf = 0, parar = null;
+        function curva(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function destino(el) {
+          var m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.pageYOffset - m));
+        }
+        window.rolarSuave = function (el, pronto) {
+          if (!el) { if (pronto) pronto(); return; }
+          var html = document.documentElement;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            window.scrollTo(0, destino(el)); if (pronto) pronto(); return;
+          }
+          if (parar) parar();
+          var y0 = window.pageYOffset, y1 = destino(el), d = y1 - y0;
+          if (Math.abs(d) < 4) { if (pronto) pronto(); return; }
+          var dur = Math.max(700, Math.min(1400, 500 + Math.abs(d) * 0.12)), t0 = null;
+          var antes = html.style.scrollBehavior; html.style.scrollBehavior = 'auto';
+          function fim(chamar) {
+            cancelAnimationFrame(raf); parar = null; html.style.scrollBehavior = antes;
+            ['wheel', 'touchstart', 'keydown'].forEach(function (e) { window.removeEventListener(e, interromper); });
+            if (chamar && pronto) pronto();
+          }
+          function interromper() { fim(true); }
+          parar = function () { fim(false); };
+          ['wheel', 'touchstart', 'keydown'].forEach(function (e) { window.addEventListener(e, interromper, { passive: true }); });
+          function passo(agora) {
+            if (t0 === null) t0 = agora;
+            var t = Math.min(1, (agora - t0) / dur);
+            window.scrollTo(0, y0 + d * curva(t));
+            if (t < 1) raf = requestAnimationFrame(passo); else fim(true);
+          }
+          raf = requestAnimationFrame(passo);
+        };
+        document.addEventListener('click', function (ev) {
+          if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+          var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+          if (!a) return;
+          var id = a.getAttribute('href').slice(1);
+          var el = id ? document.getElementById(id) : document.body;
+          if (!el) return;
+          ev.preventDefault();
+          window.rolarSuave(el);
+        });
+      })();
+    </script>
+
     <div class="sticky-cta" id="stickyCta" aria-hidden="true">
       <div class="sc-price"><small>Pagamento único</small><b>R$ 19,90</b></div>
       <a class="btn" href="#comprar" data-ir-oferta="" tabindex="-1">Quero meu e-book</a>
@@ -926,9 +983,10 @@
       if (d && d.e) { ev.preventDefault(); goCheckout(d); return; }
       if (!tokenClient || !escolha.showModal) return;
       ev.preventDefault();
-      var box = document.getElementById('comprar');
-      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      escolha.showModal();
+      /* rola com calma até a caixa de preço e só então abre a escolha */
+      window.rolarSuave(document.getElementById('comprar'), function () {
+        if (!escolha.open) escolha.showModal();
+      });
     }, true);
 
     var saved = null;
